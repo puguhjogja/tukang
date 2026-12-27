@@ -1,2025 +1,1306 @@
-</html>
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BeresRumah - Dashboard & Layanan Tukang Panggilan</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Modern Glassmorphism Dashboard Aesthetic */
-        body {
-            background: 
-                radial-gradient(circle at 15% 18%, rgba(196, 219, 246, 0.92) 0%, transparent 45%),
-                radial-gradient(circle at 85% 22%, rgba(216, 198, 247, 0.88) 0%, transparent 48%),
-                radial-gradient(circle at 50% 85%, rgba(186, 230, 253, 0.9) 0%, transparent 55%),
-                linear-gradient(135deg, #cbd5e1 0%, #dbeafe 45%, #e9d5ff 100%);
-            min-height: 100vh;
-            color: #0f172a;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Tukang Panggilan Jogja — Liquid Glass UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-dark: #1c192b;
+      --text-muted: #5a5570;
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 18px 40px -10px rgba(38, 30, 75, 0.16),
+                      0 4px 12px rgba(38, 30, 75, 0.08),
+                      inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+                      inset 0 -1.5px 3px rgba(255, 255, 255, 0.35);
+      --wa-number: "6285726492344";
+    }
 
-        /* Outer Frosted Frame */
-        .app-shell {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.22) 100%);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1.5px solid rgba(255, 255, 255, 0.65);
-            box-shadow: 
-                0 25px 60px -15px rgba(30, 41, 59, 0.18),
-                inset 0 1.5px 2px rgba(255, 255, 255, 0.85);
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Left Sidebar Glass */
-        .glass-sidebar {
-            background: linear-gradient(180deg, rgba(71, 85, 105, 0.22) 0%, rgba(100, 116, 139, 0.14) 100%);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
-        }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
 
-        /* Active Sidebar Item */
-        .sidebar-item-active {
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.65) 0%, rgba(196, 181, 253, 0.45) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.2);
-            color: #1e1b4b;
-            font-weight: 700;
-        }
+    body {
+      min-height: 100vh;
+      color: var(--text-dark);
+      background: #cfc9d8;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 100px;
+    }
 
-        /* Standard Frosted Glass Card */
-        .glass-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.38) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.78);
-            box-shadow: 
-                0 10px 28px -8px rgba(15, 23, 42, 0.08),
-                inset 0 1px 2px rgba(255, 255, 255, 0.9);
-        }
+    /* Studio 3D Ambient Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, #f5ede6 0%, transparent 45%),
+        radial-gradient(circle at 86% 14%, #9aa5b8 0%, transparent 48%),
+        radial-gradient(circle at 78% 68%, #c79bf2 0%, transparent 42%),
+        radial-gradient(circle at 22% 74%, #bce3f0 0%, transparent 44%),
+        radial-gradient(circle at 55% 88%, #7fe7dc 0%, transparent 38%),
+        linear-gradient(135deg, #d8d3df 0%, #c6c2d4 48%, #b8b5cc 100%);
+      filter: saturate(1.08);
+    }
 
-        /* Sub-card / KPI Mini Card */
-        .glass-subcard {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 6px 18px -6px rgba(30, 41, 59, 0.06);
-        }
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(65px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #7b5cff; top: -60px; left: -60px; }
+    .orb-2 { width: 340px; height: 340px; background: #45e6dc; bottom: 5%; right: -80px; }
+    .orb-3 { width: 280px; height: 280px; background: #ff9bc8; top: 40%; left: 46%; }
 
-        /* Hero Welcome Banner Gradient */
-        .welcome-banner {
-            background: linear-gradient(125deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 231, 255, 0.62) 55%, rgba(216, 180, 254, 0.48) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 12px 30px -10px rgba(79, 70, 229, 0.12);
-        }
+    /* Main Liquid Glass Shell */
+    .glass-shell {
+      width: 100%;
+      max-width: 980px;
+      background: rgba(255, 255, 255, 0.22);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      backdrop-filter: blur(28px) saturate(170%);
+      border-radius: 38px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 35px 70px -15px rgba(23, 16, 54, 0.28),
+        0 10px 24px rgba(23, 16, 54, 0.12),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 5px rgba(255, 255, 255, 0.35);
+      padding: 30px 32px 34px;
+      position: relative;
+      overflow: hidden;
+      transition: padding 0.3s ease, max-height 0.35s ease;
+    }
 
-        /* Purple Primary Action Button */
-        .btn-indigo-grad {
-            background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
-            box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-        .btn-indigo-grad:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
+    .glass-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 38px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 45%, rgba(125, 249, 255, 0.65) 85%, rgba(255,255,255,0.8));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
 
-        .btn-glass-pill {
-            background: rgba(255, 255, 255, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06);
-        }
-        .btn-glass-pill:hover {
-            background: rgba(255, 255, 255, 0.9);
-        }
+    .glass-shell.collapsed {
+      padding-bottom: 18px;
+    }
+    .glass-shell.collapsed .bento-grid {
+      display: none;
+    }
+    .glass-shell.collapsed .shell-header {
+      margin-bottom: 0;
+    }
 
-        .glass-input {
-            background: rgba(255, 255, 255, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-        }
-        .glass-input:focus {
-            background: rgba(255, 255, 255, 0.95);
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
-            outline: none;
-        }
+    /* Header */
+    .shell-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+      transition: margin 0.3s ease;
+    }
 
-        .table-row-glass {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-            transition: background-color 0.2s ease;
-        }
-        .table-row-glass:hover {
-            background: rgba(255, 255, 255, 0.52);
-        }
-    </style>
+    .brand-title {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #161324;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, rgba(138, 107, 255, 0.22), rgba(84, 227, 218, 0.25));
+      border: 1px solid rgba(255,255,255,0.8);
+      color: #4628b8;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.9);
+      cursor: pointer;
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .win-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.28);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      color: rgba(30, 25, 50, 0.8);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.9);
+    }
+    .win-btn:hover { background: rgba(255,255,255,0.65); transform: scale(1.06); }
+    .win-btn:active { transform: scale(0.96); }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 22px 26px;
+      align-items: start;
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Primary & Secondary Liquid Buttons */
+    .btn-liquid {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 310px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.72);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s ease, filter 0.2s ease;
+      overflow: hidden;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    .btn-liquid:active { transform: scale(0.97); }
+
+    .btn-liquid::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 8%;
+      width: 84%;
+      height: 42%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.04) 100%);
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #a587ff 0%, #7d5fff 48%, #6c63ff 100%);
+      box-shadow:
+        0 14px 28px -6px rgba(114, 86, 255, 0.55),
+        0 4px 10px rgba(114, 86, 255, 0.3),
+        inset 0 2px 4px rgba(255,255,255,0.65),
+        inset 0 -3px 6px rgba(64, 36, 190, 0.45);
+      text-shadow: 0 1px 2px rgba(40, 20, 120, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 18px 34px -6px rgba(114, 86, 255, 0.68), inset 0 2px 5px rgba(255,255,255,0.8);
+    }
+
+    .btn-secondary {
+      color: #fff;
+      background: linear-gradient(135deg, #9bf7ee 0%, #64e2d6 50%, #45c7c9 100%);
+      box-shadow:
+        0 14px 28px -6px rgba(72, 210, 202, 0.55),
+        0 4px 10px rgba(50, 185, 178, 0.28),
+        inset 0 2px 4px rgba(255,255,255,0.75),
+        inset 0 -3px 6px rgba(24, 130, 138, 0.4);
+      text-shadow: 0 1px 2px rgba(14, 95, 99, 0.25);
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    /* Circular Glass Icon Buttons */
+    .circle-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 4px 6px;
+    }
+
+    .circle-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.48);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      color: #1d1832;
+      cursor: pointer;
+      box-shadow:
+        0 10px 20px rgba(32, 25, 68, 0.14),
+        inset 0 2px 3px rgba(255,255,255,0.95),
+        inset 0 -2px 4px rgba(160, 155, 195, 0.35);
+      transition: 0.2s ease;
+      text-decoration: none;
+    }
+    .circle-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.74);
+    }
+    .circle-btn:active { transform: scale(0.94); }
+
+    .circle-btn.ghost-glass {
+      background: rgba(255,255,255,0.26);
+      color: #1d1832;
+      border-color: rgba(255,255,255,0.75);
+      box-shadow: 0 8px 18px rgba(32,25,68,0.12), inset 0 1px 3px rgba(255,255,255,0.85);
+    }
+
+    /* Pill Input & Search Bars */
+    .pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px 11px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1.5px solid rgba(255,255,255,0.86);
+      box-shadow:
+        0 10px 24px -6px rgba(35, 28, 72, 0.12),
+        inset 0 1.5px 2px rgba(255,255,255,0.95);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .pill-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      min-width: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+    .pill-bar input::placeholder { color: #5c566f; }
+
+    .pill-search-btn {
+      border: none;
+      background: rgba(125, 95, 255, 0.16);
+      color: #4628b8;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+    .pill-search-btn:hover { background: rgba(125, 95, 255, 0.3); }
+
+    /* Selected Item Pill with Green Check */
+    .selected-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1.5px solid rgba(255,255,255,0.75);
+      box-shadow: 0 8px 20px rgba(35,28,72,0.08), inset 0 1px 2px rgba(255,255,255,0.9);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      user-select: none;
+    }
+    .selected-pill:hover { background: rgba(255,255,255,0.58); }
+    .selected-pill:active { transform: scale(0.98); }
+
+    .check-green {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7bf59f, #2ecc71);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(46, 204, 113, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* Segmented Tabs */
+    .segmented-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      border: 1.5px solid rgba(255,255,255,0.75);
+      width: fit-content;
+      max-width: 100%;
+      box-shadow: 0 8px 20px rgba(35,28,72,0.08), inset 0 1px 2px rgba(255,255,255,0.85);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .seg-tab {
+      position: relative;
+      z-index: 2;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #2b2542;
+      cursor: pointer;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .seg-tab.active {
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(30, 22, 68, 0.12), inset 0 1px 2px #fff;
+      color: #161324;
+    }
+
+    /* Right Top Glass Widget */
+    .glass-card-top {
+      background: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(163, 238, 236, 0.34) 55%, rgba(179, 160, 255, 0.32) 100%);
+      border: 1.5px solid rgba(255,255,255,0.82);
+      border-radius: 30px;
+      padding: 18px;
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .widget-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.88);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(35,28,72,0.1), inset 0 1px 2px #fff;
+      font-size: 1.2rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .mini-logo:hover { transform: scale(1.06); }
+
+    .orb-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #c7b8ff 55%, #76f2ea 100%);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(98, 78, 196, 0.25), inset 0 2px 3px #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .orb-icon:hover { transform: scale(1.08); }
+    .orb-icon::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px #fff;
+    }
+
+    .widget-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .widget-search-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.95);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(30,25,65,0.08);
+    }
+
+    .btn-purple-plus {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8c6eff, #654bff);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.75);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(100, 75, 255, 0.45), inset 0 1px 2px rgba(255,255,255,0.65);
+      transition: 0.2s ease;
+      flex-shrink: 0;
+    }
+    .btn-purple-plus:hover { transform: scale(1.06); }
+    .btn-purple-plus:active { transform: scale(0.94); }
+
+    /* Status Pill with Purple Check & Arrow */
+    .status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 1.5px solid rgba(255,255,255,0.76);
+      box-shadow: 0 8px 20px rgba(35,28,72,0.08), inset 0 1px 2px rgba(255,255,255,0.9);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .check-purple {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9a7bff, #6750ff);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      box-shadow: 0 4px 10px rgba(103, 80, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .arrow-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(168, 238, 240, 0.7));
+      border: 1px solid rgba(255,255,255,0.9);
+      display: grid;
+      place-items: center;
+      color: #342b58;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(35,28,72,0.12), inset 0 1px 2px #fff;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* WA Number & Toggle Row */
+    .wa-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wa-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1.5px solid rgba(255,255,255,0.78);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1f1a35;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(35,28,72,0.08), inset 0 1px 2px #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: 0.2s;
+    }
+    .wa-chip:hover { background: rgba(255,255,255,0.68); }
+
+    .toggle-pill {
+      position: relative;
+      width: 82px;
+      height: 42px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(164, 224, 255, 0.55));
+      border: 1.5px solid rgba(255,255,255,0.85);
+      box-shadow: inset 0 2px 5px rgba(45, 36, 95, 0.12), 0 6px 14px rgba(35,28,72,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 3px;
+      text-decoration: none;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .toggle-pill:hover .toggle-knob { transform: scale(1.06); }
+
+    .toggle-knob {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 4px 10px rgba(25, 20, 55, 0.18), inset 0 1px 2px #fff;
+      display: grid;
+      place-items: center;
+      color: #1e1935;
+      font-size: 1.15rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    /* Big Featured Gradient Card */
+    .featured-card {
+      position: relative;
+      border-radius: 30px;
+      padding: 22px 22px 20px;
+      background: linear-gradient(135deg,
+        rgba(255, 190, 215, 0.78) 0%,
+        rgba(212, 178, 255, 0.76) 45%,
+        rgba(140, 214, 255, 0.82) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 22px 45px -10px rgba(98, 72, 185, 0.32),
+        0 8px 18px rgba(45, 32, 95, 0.14),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 8px rgba(114, 82, 210, 0.25);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .featured-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255,255,255,0.65), transparent 70%);
+      pointer-events: none;
+    }
+
+    .featured-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .mini-pill-indicator {
+      width: 34px;
+      height: 18px;
+      border-radius: 99px;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.32);
+      margin-left: auto;
+    }
+
+    .featured-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a162c;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .featured-sub {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #3d355b;
+      margin-bottom: 10px;
+    }
+
+    .btn-white-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #fff;
+      color: #1a162c;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(45, 32, 95, 0.14), inset 0 1px 2px #fff;
+      transition: 0.22s ease;
+      cursor: pointer;
+    }
+    .btn-white-glass:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-white-glass:active { transform: scale(0.97); }
+
+    /* Section Layanan & Harga */
+    .services-panel {
+      width: 100%;
+      max-width: 980px;
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.24);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      backdrop-filter: blur(26px) saturate(160%);
+      border-radius: 34px;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 25px 55px -12px rgba(23, 16, 54, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.88);
+      padding: 26px 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #161324;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .service-item {
+      background: rgba(255, 255, 255, 0.46);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 24px -6px rgba(35, 28, 72, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.22s ease;
+    }
+    .service-item:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.64);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(154, 123, 255, 0.25), rgba(90, 227, 218, 0.35));
+      border: 1px solid rgba(255,255,255,0.9);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .service-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.75);
+      color: #4628b8;
+      border: 1px solid #fff;
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #181429;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: #4f4966;
+      line-height: 1.45;
+    }
+
+    .btn-order-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9a7bff, #6852ff);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: 0 6px 14px rgba(104, 82, 255, 0.35), inset 0 1px 2px rgba(255,255,255,0.6);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .btn-order-sm:hover { filter: brightness(1.08); transform: scale(1.01); }
+    .btn-order-sm:active { transform: scale(0.97); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      background: rgba(255,255,255,0.42);
+      border-radius: 22px;
+      border: 1.5px dashed rgba(255,255,255,0.85);
+      font-weight: 600;
+      color: #423b5e;
+      display: none;
+    }
+
+    /* Floating WA Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7259ff 0%, #58e3d8 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      box-shadow: 0 14px 30px rgba(72, 65, 195, 0.42), inset 0 2px 3px rgba(255,255,255,0.7);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: 0.25s ease;
+      max-width: calc(100vw - 32px);
+      cursor: pointer;
+    }
+    .floating-wa:hover { transform: translateY(-3px) scale(1.03); }
+    .floating-wa:active { transform: scale(0.96); }
+
+    /* Liquid Toast Notification */
+    .toast-glass {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(255, 255, 255, 0.82);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1b1630;
+      box-shadow: 0 14px 34px rgba(30, 22, 68, 0.22);
+      opacity: 0;
+      transition: 0.3s cubic-bezier(.2,.8,.2,1);
+      z-index: 120;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast-glass.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 780px) {
+      body { padding: 18px 12px 100px; }
+      .glass-shell { padding: 22px 16px 26px; border-radius: 30px; }
+      .bento-grid { grid-template-columns: 1fr; gap: 18px; }
+      .btn-liquid { max-width: 100%; }
+      .services-panel { padding: 20px 16px; border-radius: 28px; }
+      .floating-wa { bottom: 14px; right: 14px; padding: 11px 15px; font-size: 0.82rem; }
+      .toast-glass { bottom: 76px; font-size: 0.8rem; padding: 10px 16px; max-width: 92vw; white-space: normal; text-align: center; }
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-indigo-600 selection:text-white p-2 sm:p-4 lg:p-6">
+<body>
 
-    <!-- ==================== MAIN GLASSMORPHISM DASHBOARD SHELL ==================== -->
-    <div class="max-w-[1440px] mx-auto app-shell rounded-[2rem] p-3 sm:p-5 flex flex-col lg:flex-row gap-4 sm:gap-5">
+  <!-- Background 3D Studio Ambient -->
+  <div class="ambient-bg"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
 
-        <!-- ==================== 1. LEFT GLASS SIDEBAR ==================== -->
-        <aside class="lg:w-60 shrink-0 glass-sidebar rounded-3xl p-4 flex flex-col justify-between">
-            <div>
-                <!-- Brand Header + Mobile Toggle -->
-                <div class="flex items-center justify-between px-2 py-2 mb-4">
-                    <a href="#" class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl btn-indigo-grad text-white flex items-center justify-center shadow-md">
-                            <i data-lucide="wrench" class="w-5 h-5"></i>
-                        </div>
-                        <span id="site-brand-name" class="font-display font-extrabold text-lg tracking-tight text-slate-900">BeresRumah</span>
-                    </a>
-                    <button id="mobile-sidebar-btn" class="lg:hidden p-2 rounded-xl btn-glass-pill text-slate-700" aria-label="Toggle Menu">
-                        <i data-lucide="menu" class="w-4 h-4"></i>
-                    </button>
-                </div>
+  <!-- Main Liquid Glass Container -->
+  <main class="glass-shell" id="glassShell">
+    <header class="shell-header">
+      <div class="brand-title">
+        Tukang Panggilan Jogja
+        <span class="brand-badge" id="badgeWA" title="Klik untuk salin nomor">WA 0857-2649-2344</span>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="win-btn" id="btnCopyTop" title="Salin Nomor WhatsApp">❐</button>
+        <button type="button" class="win-btn" id="btnCollapse" title="Lipat / Buka Panel">—</button>
+      </div>
+    </header>
 
-                <!-- Sidebar Menu List -->
-                <nav id="sidebar-nav" class="hidden lg:flex flex-col space-y-1">
-                    <a href="#top-overview" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-white/45 transition-all">
-                        <i data-lucide="home" class="w-4 h-4 text-slate-600"></i>
-                        <span>Beranda</span>
-                    </a>
-                    <a href="#layanan" class="sidebar-link sidebar-item-active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-all">
-                        <i data-lucide="tag" class="w-4 h-4 text-indigo-600"></i>
-                        <span>Katalog Layanan</span>
-                    </a>
-                    <a href="#kalkulator" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-white/45 transition-all">
-                        <i data-lucide="calculator" class="w-4 h-4 text-slate-600"></i>
-                        <span>Rincian Anggaran &amp; Pesan</span>
-                    </a>
-                    <a href="#performa" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-white/45 transition-all">
-                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-600"></i>
-                        <span>Statistik &amp; Aktivitas</span>
-                    </a>
-                    <!-- Edit Profil tetap tersedia untuk pengguna -->
-                    <button type="button" onclick="openProfileDrawer()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-white/45 transition-all text-left">
-                        <i data-lucide="user-cog" class="w-4 h-4 text-indigo-600"></i>
-                        <span>Edit Profil</span>
-                    </button>
-                    <!-- CRUD Layanan & Edit Website hanya melalui Admin -->
-                    <button type="button" onclick="openAdminPanel('services')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-white/45 transition-all text-left">
-                        <span class="flex items-center gap-3">
-                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-cyan-600"></i>
-                            <span>CRUD Layanan (Admin)</span>
-                        </span>
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
-                    </button>
-                    <button type="button" onclick="openAdminPanel('website')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-white/45 transition-all text-left">
-                        <span class="flex items-center gap-3">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-purple-600"></i>
-                            <span>Edit Website (Admin)</span>
-                        </span>
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
-                    </button>
-                    <button type="button" onclick="openAdminPanel('orders')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-900 bg-white/40 hover:bg-white/70 border border-white/60 transition-all mt-2">
-                        <span class="flex items-center gap-3">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
-                            <span>Panel Admin</span>
-                        </span>
-                        <span id="nav-pending-badge" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">2</span>
-                    </button>
-                </nav>
-            </div>
+    <div class="bento-grid" id="bentoGrid">
+      <!-- KOLOM KIRI -->
+      <div class="col-left">
+        <button type="button" class="btn-liquid btn-primary" id="btnPrimary">
+          Primary Button · Pesan Tukang
+        </button>
 
-            <!-- Bottom Workspace Card -->
-            <div class="hidden lg:block mt-6 pt-4 border-t border-white/40">
-                <button type="button" onclick="openAdminPanel()" class="w-full glass-subcard rounded-2xl p-3 flex items-center justify-between hover:bg-white/80 transition-all text-left">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">
-                            <i data-lucide="building-2" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <p id="sidebar-area-label" class="text-xs font-bold text-slate-900 truncate max-w-[115px]">Cabang Sleman</p>
-                            <p class="text-[10px] text-slate-500 font-medium">Admin &amp; Operasional</p>
-                        </div>
-                    </div>
-                    <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-500"></i>
-                </button>
-            </div>
-        </aside>
+        <button type="button" class="btn-liquid btn-secondary" id="btnSecondary">
+          Secondary Button · Konsultasi Gratis
+        </button>
 
-        <!-- ==================== 2. RIGHT WORKSPACE ==================== -->
-        <div class="flex-1 flex flex-col gap-4 min-w-0">
-
-            <!-- TOP SEARCH & USER HEADER BAR -->
-            <header id="top-overview" class="glass-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="relative flex-1 min-w-[200px] max-w-md">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="global-search-input" placeholder="Cari layanan tukang, kode SKU, atau kategori..." class="glass-input w-full rounded-xl pl-10 pr-12 py-2 text-xs font-medium text-slate-800">
-                    <span class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 bg-white/70 px-1.5 py-0.5 rounded border border-white">⌘ K</span>
-                </div>
-
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <span id="supabase-status-pill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-amber-100/90 text-amber-800 border border-amber-200">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                        LOCAL MODE
-                    </span>
-
-                    <button type="button" onclick="openAdminPanel('services')" class="hidden md:flex items-center gap-1.5 btn-glass-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700">
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-600"></i>
-                        <span>Kelola Layanan</span>
-                    </button>
-
-                    <button type="button" onclick="openAdminPanel('orders')" class="relative p-2 rounded-xl btn-glass-pill text-slate-700" title="Notifikasi Pesanan Masuk">
-                        <i data-lucide="bell" class="w-4 h-4"></i>
-                        <span class="w-2 h-2 rounded-full bg-rose-500 absolute top-1.5 right-1.5"></span>
-                    </button>
-
-                    <button type="button" onclick="openProfileDrawer()" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-xl hover:bg-white/60 transition-all text-left">
-                        <div id="topbar-avatar" class="w-8 h-8 rounded-full btn-indigo-grad text-white flex items-center justify-center font-display font-bold text-xs shadow">
-                            BS
-                        </div>
-                        <div class="hidden sm:block">
-                            <p id="topbar-user-name" class="text-xs font-bold text-slate-900 leading-tight">Budi Santoso</p>
-                            <p class="text-[10px] text-slate-500 font-medium">Edit Profil</p>
-                        </div>
-                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
-                    </button>
-                </div>
-            </header>
-
-            <!-- CENTER + RIGHT RAIL GRID -->
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-
-                <!-- ==================== CENTER COLUMN (8 COLS) ==================== -->
-                <div class="xl:col-span-8 space-y-4">
-
-                    <!-- WELCOME BANNER + 4 KPI METRIC CARDS -->
-                    <section class="welcome-banner rounded-3xl p-5 sm:p-6 relative overflow-hidden">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                            <div class="max-w-lg">
-                                <h1 id="site-hero-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
-                                    Selamat Datang, Budi Santoso 👋
-                                </h1>
-                                <p id="site-hero-subtitle" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                                    Kelola kebutuhan perawatan rumah, pantau estimasi biaya transparan, dan panggil tukang profesional bergaransi dalam satu tempat.
-                                </p>
-                            </div>
-                            <div class="hidden sm:flex items-center gap-2 bg-white/60 border border-white/85 rounded-2xl px-4 py-3 shadow-sm shrink-0">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center">
-                                    <i data-lucide="shield-check" class="w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-extrabold text-slate-900">Garansi 30 Hari</p>
-                                    <p class="text-[11px] text-slate-500">Tukang Terverifikasi</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 4 KPI Mini Cards -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <div class="glass-subcard rounded-2xl p-3.5">
-                                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-                                    <span class="w-5 h-5 rounded-md bg-teal-100 text-teal-700 flex items-center justify-center"><i data-lucide="wrench" class="w-3 h-3"></i></span>
-                                    <span>Total Layanan</span>
-                                </div>
-                                <p id="kpi-card-services" class="font-display font-extrabold text-xl text-slate-900">6</p>
-                                <p class="text-[11px] font-bold text-emerald-600 mt-0.5">↑ 100% Aktif</p>
-                            </div>
-
-                            <div class="glass-subcard rounded-2xl p-3.5">
-                                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-                                    <span class="w-5 h-5 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="users" class="w-3 h-3"></i></span>
-                                    <span>Tukang Siaga</span>
-                                </div>
-                                <p id="kpi-card-techs" class="font-display font-extrabold text-xl text-slate-900">3</p>
-                                <p class="text-[11px] font-bold text-emerald-600 mt-0.5">↑ Respon &lt;45m</p>
-                            </div>
-
-                            <div class="glass-subcard rounded-2xl p-3.5">
-                                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-                                    <span class="w-5 h-5 rounded-md bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="clipboard-check" class="w-3 h-3"></i></span>
-                                    <span>Order Masuk</span>
-                                </div>
-                                <p id="kpi-card-orders" class="font-display font-extrabold text-xl text-slate-900">2</p>
-                                <p class="text-[11px] font-bold text-indigo-600 mt-0.5">Real-time sync</p>
-                            </div>
-
-                            <div class="glass-subcard rounded-2xl p-3.5">
-                                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-1">
-                                    <span class="w-5 h-5 rounded-md bg-purple-100 text-purple-700 flex items-center justify-center"><i data-lucide="tag" class="w-3 h-3"></i></span>
-                                    <span>Tarif Rata-Rata</span>
-                                </div>
-                                <p id="kpi-card-avg" class="font-display font-extrabold text-lg text-slate-900">Rp 110rb</p>
-                                <p class="text-[11px] font-bold text-emerald-600 mt-0.5">↑ Transparan</p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- SERVICE LISTINGS TABLE CARD -->
-                    <section id="layanan" class="glass-card rounded-3xl p-5 sm:p-6">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                            <div>
-                                <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">Daftar Layanan Perawatan</h2>
-                                <p class="text-xs text-slate-500">Pilih layanan untuk menghitung estimasi biaya. Penambahan &amp; pengubahan CRUD khusus Admin.</p>
-                            </div>
-                            <button type="button" onclick="openAdminPanel('services')" class="btn-indigo-grad text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 self-start sm:self-auto transition-all">
-                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                                <span>CRUD Layanan (Admin)</span>
-                            </button>
-                        </div>
-
-                        <!-- Category Tabs -->
-                        <div id="category-filters" class="flex flex-wrap items-center gap-2 border-b border-white/70 pb-3 mb-4 text-xs">
-                            <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg font-bold text-indigo-700 bg-white/80 shadow-sm">Semua</button>
-                            <button data-filter="listrik" class="filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-white/50">⚡ Listrik</button>
-                            <button data-filter="ledeng" class="filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-white/50">🚰 Ledeng</button>
-                            <button data-filter="ac" class="filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-white/50">❄️ Servis AC</button>
-                            <button data-filter="cat" class="filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-white/50">🎨 Cat &amp; Atap</button>
-                            <button data-filter="kayu" class="filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-white/50">🪚 Kayu &amp; Kunci</button>
-                        </div>
-
-                        <!-- Filter & Search Bar inside Table -->
-                        <div class="flex flex-col sm:flex-row gap-2.5 mb-4">
-                            <div class="relative flex-1">
-                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="table-search-input" placeholder="Filter nama pekerjaan..." class="glass-input w-full rounded-xl pl-9 pr-3 py-2 text-xs font-medium">
-                            </div>
-                            <select id="table-sort-select" class="glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-700">
-                                <option value="default">Urutkan: Populer</option>
-                                <option value="price-asc">Tarif: Terendah</option>
-                                <option value="price-desc">Tarif: Tertinggi</option>
-                            </select>
-                        </div>
-
-                        <!-- Responsive Glass Table -->
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-white/80">
-                                        <th class="py-2.5 px-3">Layanan &amp; Kode</th>
-                                        <th class="py-2.5 px-3">Tarif</th>
-                                        <th class="py-2.5 px-3 hidden sm:table-cell">Kategori</th>
-                                        <th class="py-2.5 px-3 hidden md:table-cell">Status</th>
-                                        <th class="py-2.5 px-3 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="services-table-body" class="text-xs">
-                                    <!-- Populated dynamically via JS -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-
-                    <!-- RINCIAN ANGGARAN & BOOKING FORM -->
-                    <section id="kalkulator" class="glass-card rounded-3xl p-5 sm:p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <div>
-                                <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">Rincian Anggaran &amp; Pemesanan Tukang</h2>
-                                <p class="text-xs text-slate-500">Hitung total estimasi biaya secara otomatis dan jadwalkan kunjungan teknisi.</p>
-                            </div>
-                            <button type="button" onclick="openSurveyNegotiationWa()" class="text-xs font-bold text-indigo-700 hover:text-white bg-indigo-50/90 hover:bg-emerald-600 border border-indigo-200 hover:border-emerald-600 px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 shadow-sm" title="Klik untuk chat WhatsApp negosiasi biaya survei">
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                                <span>Biaya Survei Dinegosiasikan</span>
-                            </button>
-                        </div>
-
-                        <form id="booking-form" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-                            <div class="md:col-span-7 space-y-3.5">
-                                <div class="glass-subcard rounded-2xl p-3.5 space-y-3 border border-white/85">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                                            <i data-lucide="list-plus" class="w-4 h-4 text-indigo-600"></i>
-                                            Tambah Pekerjaan ke Rincian
-                                        </span>
-                                        <span id="selected-jobs-count-badge" class="text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">0 Pekerjaan</span>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Kategori</label>
-                                            <select id="calc-category" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                                                <option value="listrik">Listrik &amp; Elektronik</option>
-                                                <option value="ledeng">Ledeng &amp; Pipa</option>
-                                                <option value="ac">AC &amp; Pendingin</option>
-                                                <option value="cat">Cat &amp; Renovasi</option>
-                                                <option value="kayu">Kayu &amp; Kunci</option>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Jenis Pekerjaan</label>
-                                            <select id="calc-service" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold"></select>
-                                        </div>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                                        <div class="sm:col-span-4">
-                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Jumlah Titik / Unit</label>
-                                            <div class="flex items-center glass-input rounded-xl overflow-hidden">
-                                                <button type="button" id="qty-minus" class="px-3 py-1.5 font-bold hover:bg-white/60">-</button>
-                                                <input type="number" id="calc-qty" value="1" min="1" max="20" class="w-full bg-transparent text-center text-xs font-extrabold focus:outline-none">
-                                                <button type="button" id="qty-plus" class="px-3 py-1.5 font-bold hover:bg-white/60">+</button>
-                                            </div>
-                                        </div>
-                                        <div class="sm:col-span-5">
-                                            <label class="flex items-center gap-2 py-2 px-2.5 rounded-xl bg-white/60 border border-white/80 cursor-pointer text-[11px]">
-                                                <input type="checkbox" id="calc-material" class="accent-indigo-600">
-                                                <span class="font-semibold text-slate-800">+Material (+Rp 45rb/unit)</span>
-                                            </label>
-                                        </div>
-                                        <div class="sm:col-span-3">
-                                            <button type="button" id="add-job-item-btn" class="w-full btn-indigo-grad text-white font-bold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1">
-                                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                                <span>Tambah</span>
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <!-- Daftar Pekerjaan yang Ditambahkan -->
-                                    <div id="selected-jobs-list" class="space-y-2 pt-1"></div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Urgensi Kunjungan</label>
-                                        <div class="grid grid-cols-2 gap-1.5">
-                                            <label class="cursor-pointer">
-                                                <input type="radio" name="urgency" value="reguler" checked class="peer sr-only">
-                                                <div class="py-2 px-2 rounded-xl border border-white/80 bg-white/50 peer-checked:bg-indigo-600 peer-checked:text-white text-center text-[11px] font-bold">Reguler</div>
-                                            </label>
-                                            <label class="cursor-pointer">
-                                                <input type="radio" name="urgency" value="darurat" class="peer sr-only">
-                                                <div class="py-2 px-2 rounded-xl border border-white/80 bg-white/50 peer-checked:bg-rose-500 peer-checked:text-white text-center text-[11px] font-bold">⚡ Darurat</div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-end">
-                                        <p class="text-[11px] text-slate-500 leading-snug bg-white/45 rounded-xl p-2 border border-white/70">
-                                            Anda dapat menambahkan lebih dari 1 pekerjaan dalam sekali kunjungan teknisi.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- Mandatory Manual Survey Fee Input -->
-                                <div class="glass-subcard rounded-xl p-3 space-y-1.5 border border-indigo-200/80">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <label for="calc-survey-fee" class="block text-[11px] font-bold text-slate-800">
-                                            Biaya Survei Lapangan (Rp) <span class="text-rose-600">*Wajib Diisi Manual</span>
-                                        </label>
-                                        <button type="button" onclick="openSurveyNegotiationWa()" class="text-[10px] font-bold text-emerald-700 hover:underline flex items-center gap-1">
-                                            <i data-lucide="message-circle" class="w-3 h-3"></i>
-                                            <span>Negosiasi via WA</span>
-                                        </button>
-                                    </div>
-                                    <div class="relative">
-                                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">Rp</span>
-                                        <input type="number" id="calc-survey-fee" required min="0" step="5000" placeholder="Masukkan nominal biaya survei (misal: 25000)" class="glass-input w-full rounded-lg pl-9 pr-3 py-2 text-xs font-bold text-slate-900">
-                                    </div>
-                                    <p class="text-[10px] text-slate-500">Isi sesuai kesepakatan negosiasi survei dengan admin (isi 0 jika disepakati gratis survei).</p>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                                    <input type="text" id="cust-name" required placeholder="Nama Pemesan" class="glass-input rounded-xl px-3 py-2 text-xs font-medium">
-                                    <input type="tel" id="cust-phone" required placeholder="No. WhatsApp" class="glass-input rounded-xl px-3 py-2 text-xs font-medium">
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <input type="date" id="cust-date" required class="glass-input rounded-xl px-3 py-2 text-xs font-medium">
-                                    <select id="cust-time" class="glass-input rounded-xl px-3 py-2 text-xs font-medium">
-                                        <option value="Pagi (08:00 - 11:00)">Pagi (08:00 - 11:00)</option>
-                                        <option value="Siang (11:00 - 14:00)">Siang (11:00 - 14:00)</option>
-                                        <option value="Sore (14:00 - 17:00)">Sore (14:00 - 17:00)</option>
-                                        <option value="Malam Darurat (17:00 - 21:00)">Malam Darurat</option>
-                                    </select>
-                                </div>
-                                <textarea id="cust-address" rows="2" required placeholder="Alamat lengkap kunjungan..." class="glass-input w-full rounded-xl px-3 py-2 text-xs font-medium"></textarea>
-
-                                <!-- Share Lokasi Google Maps -->
-                                <div class="glass-subcard rounded-xl p-2.5 space-y-2">
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="text-[11px] font-bold text-slate-800 flex items-center gap-1.5">
-                                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500"></i>
-                                            Titik Lokasi Google Maps
-                                        </span>
-                                        <button type="button" id="detect-gps-btn" class="btn-glass-pill text-indigo-700 font-bold px-2.5 py-1 rounded-lg text-[11px] flex items-center gap-1">
-                                            <i data-lucide="locate-fixed" class="w-3 h-3"></i>
-                                            <span>Gunakan GPS Saat Ini</span>
-                                        </button>
-                                    </div>
-                                    <input type="url" id="cust-maps-url" placeholder="https://maps.google.com/?q=-7.7520,110.3834 (Otomatis/Paste Link)" class="glass-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-slate-700">
-                                    <p id="gps-status-text" class="text-[10px] text-slate-500">Klik tombol GPS untuk titik akurat atau otomatis dibuat dari alamat Anda.</p>
-                                </div>
-                            </div>
-
-                            <!-- Live Summary Box -->
-                            <div class="md:col-span-5 glass-subcard rounded-2xl p-4 space-y-3">
-                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Ringkasan Biaya</p>
-                                <div class="space-y-2 text-xs">
-                                    <div>
-                                        <span class="text-slate-500 block mb-1">Daftar Pekerjaan:</span>
-                                        <div id="summary-service" class="space-y-1 font-bold text-slate-900">-</div>
-                                    </div>
-                                    <div class="flex justify-between"><span class="text-slate-500">Subtotal Jasa:</span><span id="summary-base-price" class="font-semibold">Rp 0</span></div>
-                                    <div class="flex justify-between items-center"><span class="text-slate-500">Biaya Survei:</span><span id="summary-survey-fee" class="font-bold text-rose-600">Wajib diisi</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-500">Urgensi:</span><span id="summary-urgency" class="font-semibold text-emerald-600">Rp 0</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-500">Total Material:</span><span id="summary-material" class="font-semibold">Rp 0</span></div>
-                                </div>
-                                <div class="pt-3 border-t border-white/80 flex items-baseline justify-between">
-                                    <span class="text-xs font-bold text-slate-700">Total Estimasi</span>
-                                    <span id="summary-total" class="font-display font-extrabold text-xl text-indigo-700">Rp 95.000</span>
-                                </div>
-                                <p class="text-[10px] text-slate-500 leading-snug">*Total sudah termasuk nominal biaya survei yang Anda masukkan secara manual.</p>
-                                <button type="submit" class="w-full btn-indigo-grad text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
-                                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
-                                    Konfirmasi &amp; Pesan Sekarang
-                                </button>
-                            </div>
-                        </form>
-                    </section>
-                </div>
-
-                <!-- ==================== RIGHT RAIL (4 COLS) ==================== -->
-                <div class="xl:col-span-4 space-y-4">
-
-                    <!-- 1. System Status Pill -->
-                    <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span id="site-area-badge" class="text-xs font-bold text-slate-800">Layanan Siaga 24 Jam • Sleman &amp; DIY</span>
-                        </div>
-                        <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">ONLINE</span>
-                    </div>
-
-                    <!-- 2. Quick Actions Card -->
-                    <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-2.5">
-                        <h3 class="font-display font-bold text-sm text-slate-900 mb-2">Aksi Cepat</h3>
-
-                        <button type="button" onclick="openAdminPanel('services')" class="w-full glass-subcard hover:bg-white/90 rounded-2xl p-2.5 flex items-center justify-between transition-all text-left">
-                            <span class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-indigo-500 text-white flex items-center justify-center shrink-0">
-                                    <i data-lucide="plus" class="w-4 h-4"></i>
-                                </span>
-                                <span class="text-xs font-bold text-slate-800">CRUD Layanan Baru</span>
-                            </span>
-                            <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
-                        </button>
-
-                        <button type="button" onclick="openProfileDrawer()" class="w-full glass-subcard hover:bg-white/90 rounded-2xl p-2.5 flex items-center justify-between transition-all text-left">
-                            <span class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0">
-                                    <i data-lucide="user-cog" class="w-4 h-4"></i>
-                                </span>
-                                <span class="text-xs font-bold text-slate-800">Edit Profil Pemesan</span>
-                            </span>
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                        </button>
-
-                        <button type="button" onclick="openAdminPanel('website')" class="w-full glass-subcard hover:bg-white/90 rounded-2xl p-2.5 flex items-center justify-between transition-all text-left">
-                            <span class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-teal-500 text-white flex items-center justify-center shrink-0">
-                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                </span>
-                                <span class="text-xs font-bold text-slate-800">Edit Tampilan Website</span>
-                            </span>
-                            <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
-                        </button>
-
-                        <button type="button" onclick="openAdminPanel('orders')" class="w-full glass-subcard hover:bg-white/90 rounded-2xl p-2.5 flex items-center justify-between transition-all text-left">
-                            <span class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-purple-500 text-white flex items-center justify-center shrink-0">
-                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                                </span>
-                                <span class="text-xs font-bold text-slate-800">Buka Dashboard Admin</span>
-                            </span>
-                            <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
-                        </button>
-                    </div>
-
-                    <!-- 3. Service Overview & Sparkline Card -->
-                    <div id="performa" class="glass-card rounded-3xl p-4 sm:p-5">
-                        <div class="flex items-center justify-between mb-1">
-                            <h3 class="font-display font-bold text-sm text-slate-900">Ringkasan Transaksi</h3>
-                            <span class="text-[11px] font-semibold text-slate-500 bg-white/60 px-2.5 py-0.5 rounded-lg">7 Hari Terakhir</span>
-                        </div>
-                        <p id="rail-revenue-text" class="font-display font-extrabold text-2xl text-slate-900 mt-1">Rp 4.890.000</p>
-                        <p class="text-[11px] font-bold text-emerald-600">↑ 18% dibanding minggu lalu</p>
-
-                        <svg viewBox="0 0 260 65" class="w-full h-16 mt-3 overflow-visible">
-                            <defs>
-                                <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
-                                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M0,50 Q35,28 70,38 T140,22 T200,30 T260,10 L260,65 L0,65 Z" fill="url(#railGrad)"/>
-                            <path d="M0,50 Q35,28 70,38 T140,22 T200,30 T260,10" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="140" cy="22" r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>
-                            <circle cx="260" cy="10" r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-
-                    <!-- 4. Top Categories Card -->
-                    <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-sm text-slate-900">Kategori Terpopuler</h3>
-                            <a href="#layanan" class="text-[11px] font-bold text-indigo-600 hover:underline">Lihat semua</a>
-                        </div>
-
-                        <div class="space-y-2.5 text-xs">
-                            <div class="flex items-center justify-between p-2 rounded-2xl hover:bg-white/50 transition-colors">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center"><i data-lucide="zap" class="w-4 h-4"></i></span>
-                                    <div>
-                                        <p class="font-bold text-slate-900">Kelistrikan Rumah</p>
-                                        <p class="text-[11px] text-slate-500">142 pesanan bulan ini</p>
-                                    </div>
-                                </div>
-                                <span class="font-bold text-emerald-600">↑ 22%</span>
-                            </div>
-
-                            <div class="flex items-center justify-between p-2 rounded-2xl hover:bg-white/50 transition-colors">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center"><i data-lucide="snowflake" class="w-4 h-4"></i></span>
-                                    <div>
-                                        <p class="font-bold text-slate-900">Cuci &amp; Servis AC</p>
-                                        <p class="text-[11px] text-slate-500">98 pesanan bulan ini</p>
-                                    </div>
-                                </div>
-                                <span class="font-bold text-emerald-600">↑ 16%</span>
-                            </div>
-
-                            <div class="flex items-center justify-between p-2 rounded-2xl hover:bg-white/50 transition-colors">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center"><i data-lucide="droplets" class="w-4 h-4"></i></span>
-                                    <div>
-                                        <p class="font-bold text-slate-900">Ledeng &amp; Pipa</p>
-                                        <p class="text-[11px] text-slate-500">74 pesanan bulan ini</p>
-                                    </div>
-                                </div>
-                                <span class="font-bold text-emerald-600">↑ 12%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 5. Recent Activity Feed -->
-                    <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-sm text-slate-900">Aktivitas Terbaru</h3>
-                            <button type="button" onclick="openAdminPanel()" class="text-[11px] font-bold text-indigo-600 hover:underline">Semua →</button>
-                        </div>
-                        <div id="recent-activity-list" class="space-y-2.5 text-xs">
-                            <!-- Populated dynamically from ordersData -->
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- BOTTOM PROMO / GOAL BANNER -->
-            <footer class="welcome-banner rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md shrink-0">
-                        <i data-lucide="home" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900">Rumah Terawat. Tanpa Ribet.</h3>
-                        <p id="site-goal-desc" class="text-xs text-slate-600">Pesan tukang terpercaya dengan garansi pengerjaan 30 hari &amp; hotline darurat <strong id="footer-hotline">0812-8899-7766</strong>.</p>
-                    </div>
-                </div>
-                <a href="#kalkulator" class="btn-indigo-grad text-white text-xs font-bold px-5 py-2.5 rounded-xl whitespace-nowrap flex items-center gap-1.5">
-                    <span>Pesan Sekarang</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </footer>
-
+        <div class="circle-row">
+          <button type="button" class="circle-btn" id="btnCirclePlus" title="Pesan Cepat">+</button>
+          <button type="button" class="circle-btn ghost-glass" id="btnCircleCopy" title="Salin Nomor WA" style="font-size:1.05rem;">⧉</button>
         </div>
+
+        <div class="pill-bar">
+          <input type="text" id="searchService" placeholder="Create new workspace / Cari jasa..." />
+          <button type="button" class="pill-search-btn" id="btnSearchGo" title="Cari Layanan">🔍</button>
+        </div>
+
+        <div class="selected-pill" id="locationPill" title="Klik untuk ganti area layanan">
+          <span id="locationText">Yogyakarta & Sleman</span>
+          <span class="check-green">✓</span>
+        </div>
+
+        <div class="segmented-wrap">
+          <button type="button" class="seg-tab active" id="tabAll">Layanan</button>
+          <button type="button" class="seg-tab" id="tabFast">Cepat 24 Jam</button>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN -->
+      <div class="col-right">
+        <div class="glass-card-top">
+          <div class="widget-top-row">
+            <button type="button" class="mini-logo" id="btnMiniLogo" title="Cek Layanan">🛠️</button>
+            <button type="button" class="orb-icon" id="btnOrb" title="Cek Status Teknisi"></button>
+          </div>
+
+          <div class="widget-search-row">
+            <input type="text" id="waQuickInput" class="widget-search-input"
+                   placeholder="Ketik keluhan (bocor, listrik...)" />
+            <button type="button" id="btnQuickWA" class="btn-purple-plus" title="Kirim ke WhatsApp">+</button>
+          </div>
+        </div>
+
+        <div class="status-pill">
+          <div class="status-left">
+            <span class="check-purple">✓</span>
+            <span>Teknisi Terverifikasi & Bergaransi</span>
+          </div>
+          <button type="button" class="arrow-circle" id="btnStatusArrow" title="Cek Ketersediaan Teknisi" style="border:none;">›</button>
+        </div>
+
+        <div class="wa-toggle-row">
+          <button type="button" class="wa-chip" id="btnWaChip" title="Klik untuk menyalin nomor" style="border:1.5px solid rgba(255,255,255,0.78);">
+            <span>0857-2649-2344</span>
+            <span style="opacity:0.65;font-size:0.78rem;">Salin</span>
+          </button>
+          <button type="button" id="btnTogglePlus" class="toggle-pill" title="Hubungi via WA" style="border:1.5px solid rgba(255,255,255,0.85);">
+            <span class="toggle-knob">+</span>
+          </button>
+        </div>
+
+        <div class="featured-card">
+          <div class="featured-top">
+            <span class="mini-pill-indicator"></span>
+          </div>
+          <h2 class="featured-title">Modern Glass Tukang Jogja</h2>
+          <p class="featured-sub">Perbaikan Rumah, Listrik, Ledeng, Atap & Renovasi</p>
+          <button type="button" class="btn-white-glass" id="btnFeaturedWA">
+            <span>↑</span> Hubungi 0857-2649-2344
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Panel Layanan Lengkap -->
+  <section class="services-panel">
+    <div class="section-head">
+      <h3 class="section-title" id="serviceSectionTitle">Pilihan Layanan Tukang Panggilan Jogja (4)</h3>
+      <button type="button" id="btnHeaderWA" style="font-size:0.84rem;font-weight:600;color:#4628b8;background:rgba(255,255,255,0.6);padding:6px 14px;border-radius:99px;border:1px solid #fff;cursor:pointer;">
+        WA: 0857-2649-2344
+      </button>
     </div>
 
-    <!-- ==================== MODAL LOGIN ADMIN ==================== -->
-    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4">
-        <div class="glass-card rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-2xl btn-indigo-grad text-white flex items-center justify-center">
-                    <i data-lucide="shield-check" class="w-6 h-6"></i>
-                </div>
-                <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-full btn-glass-pill flex items-center justify-center text-slate-600">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <h3 class="font-display font-extrabold text-lg text-slate-900">Login Admin (CRUD Website)</h3>
-            <p class="text-xs text-slate-600 mt-1">Hanya Admin terautentikasi yang dapat menambah, mengubah, atau menghapus data layanan &amp; website di Supabase.</p>
-
-            <form id="admin-login-form" class="mt-4 space-y-3.5">
-                <div>
-                    <label for="admin-pin-input" class="block text-xs font-bold text-slate-800 mb-1">PIN Akses Admin</label>
-                    <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN (Default: 1234)" class="glass-input w-full rounded-xl px-4 py-2.5 text-center tracking-widest font-mono font-bold text-base">
-                    <p class="text-[11px] text-indigo-700 font-semibold mt-1 text-center">PIN Demo: <span class="font-mono bg-white/80 px-2 py-0.5 rounded">1234</span></p>
-                </div>
-
-                <p id="admin-login-error" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 py-2 rounded-xl">PIN salah! Silakan masukkan 1234.</p>
-
-                <button type="submit" class="w-full btn-indigo-grad text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2">
-                    <i data-lucide="unlock" class="w-4 h-4"></i>
-                    Masuk sebagai Admin
-                </button>
-            </form>
+    <div class="service-grid" id="serviceGrid">
+      <div class="service-item" data-cat="favorit">
+        <div class="service-top">
+          <div class="service-icon">⚡</div>
+          <span class="service-price">Mulai Rp 50rb</span>
         </div>
-    </div>
+        <div class="service-name">Instalasi & Perbaikan Listrik</div>
+        <p class="service-desc">Korsleting, ganti MCB, pasang lampu, stop kontak, dan jalur kabel baru.</p>
+        <button type="button" class="btn-order-sm" data-service="Instalasi & Perbaikan Listrik">Pesan via WhatsApp</button>
+      </div>
 
-    <!-- ==================== FULL DASHBOARD ADMIN MODAL ==================== -->
-    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
-        <div class="max-w-5xl mx-auto app-shell rounded-3xl p-5 sm:p-7 my-2 shadow-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/70">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl btn-indigo-grad text-white flex items-center justify-center shrink-0">
-                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-display font-extrabold text-xl text-slate-900">Dashboard Admin BeresRumah (CRUD)</h2>
-                        <p class="text-xs text-slate-600">Terhubung ke Supabase &amp; siap GitHub Pages • Akses CRUD khusus Admin.</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="logoutAdmin()" class="btn-glass-pill text-rose-600 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar Admin
-                    </button>
-                    <button type="button" onclick="closeAdminDashboard()" class="w-9 h-9 rounded-xl btn-glass-pill flex items-center justify-center text-slate-700">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- KPI Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
-                <div class="glass-subcard rounded-2xl p-4">
-                    <p class="text-xs font-semibold text-slate-500">Total Pesanan</p>
-                    <p id="kpi-total-orders" class="font-display font-extrabold text-2xl text-slate-900 mt-1">0</p>
-                </div>
-                <div class="glass-subcard rounded-2xl p-4">
-                    <p class="text-xs font-semibold text-slate-500">Menunggu / Proses</p>
-                    <p id="kpi-active-orders" class="font-display font-extrabold text-2xl text-amber-600 mt-1">0</p>
-                </div>
-                <div class="glass-subcard rounded-2xl p-4">
-                    <p class="text-xs font-semibold text-slate-500">Estimasi Omzet</p>
-                    <p id="kpi-revenue" class="font-display font-extrabold text-lg sm:text-xl text-indigo-700 mt-1">Rp 0</p>
-                </div>
-                <div class="glass-subcard rounded-2xl p-4">
-                    <p class="text-xs font-semibold text-slate-500">Tukang Siaga</p>
-                    <p id="kpi-tech-count" class="font-display font-extrabold text-2xl text-emerald-600 mt-1">3</p>
-                </div>
-            </div>
-
-            <!-- Admin CRUD Tabs -->
-            <div class="flex flex-wrap items-center gap-2 mb-5">
-                <button type="button" id="dash-tab-orders" onclick="switchDashboardTab('orders')" class="dash-tab-btn btn-indigo-grad text-white px-4 py-2 rounded-xl text-xs font-bold">Pesanan Masuk</button>
-                <button type="button" id="dash-tab-services" onclick="switchDashboardTab('services')" class="dash-tab-btn btn-glass-pill text-slate-700 px-4 py-2 rounded-xl text-xs font-bold">CRUD Layanan</button>
-                <button type="button" id="dash-tab-website" onclick="switchDashboardTab('website')" class="dash-tab-btn btn-glass-pill text-slate-700 px-4 py-2 rounded-xl text-xs font-bold">Edit Website</button>
-                <button type="button" id="dash-tab-techs" onclick="switchDashboardTab('techs')" class="dash-tab-btn btn-glass-pill text-slate-700 px-4 py-2 rounded-xl text-xs font-bold">Kelola Teknisi</button>
-                <button type="button" id="dash-tab-supabase" onclick="switchDashboardTab('supabase')" class="dash-tab-btn btn-glass-pill text-slate-700 px-4 py-2 rounded-xl text-xs font-bold">Konfigurasi Supabase</button>
-            </div>
-
-            <div id="admin-toast" class="hidden mb-4 p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">✓ Tersimpan!</div>
-
-            <!-- Orders Panel -->
-            <div id="dash-panel-orders" class="dash-panel space-y-3">
-                <div class="flex items-center justify-between">
-                    <h3 class="font-display font-bold text-sm text-slate-900">Daftar Booking Pelanggan</h3>
-                    <div class="flex items-center gap-2">
-                        <select id="order-status-filter" onchange="renderAdminOrders()" class="glass-input rounded-xl px-3 py-1.5 text-xs font-bold">
-                            <option value="all">Semua Status</option>
-                            <option value="Menunggu">Menunggu</option>
-                            <option value="Diproses">Diproses</option>
-                            <option value="Selesai">Selesai</option>
-                        </select>
-                        <button type="button" onclick="resetOrdersDemo()" class="text-xs font-bold text-slate-500 hover:text-indigo-700 underline">Reset Contoh</button>
-                    </div>
-                </div>
-                <div id="admin-orders-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
-            </div>
-
-            <!-- Admin CRUD Services Panel -->
-            <div id="dash-panel-services" class="dash-panel hidden space-y-4">
-                <form id="add-service-form" class="glass-subcard rounded-2xl p-4 space-y-3">
-                    <h4 class="font-display font-bold text-xs text-slate-900">+ Tambah Layanan Baru (Create)</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                        <select id="new-srv-cat" class="glass-input rounded-xl px-3 py-2 text-xs font-semibold">
-                            <option value="listrik">Listrik</option>
-                            <option value="ledeng">Ledeng</option>
-                            <option value="ac">Servis AC</option>
-                            <option value="cat">Cat &amp; Atap</option>
-                            <option value="kayu">Kayu &amp; Kunci</option>
-                        </select>
-                        <input type="text" id="new-srv-title" required placeholder="Nama Layanan" class="sm:col-span-2 glass-input rounded-xl px-3 py-2 text-xs font-semibold">
-                        <input type="number" id="new-srv-price" required min="10000" step="5000" placeholder="Tarif (Rp)" class="glass-input rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                        <input type="text" id="new-srv-unit" required value="unit" placeholder="Satuan (unit/titik)" class="glass-input rounded-xl px-3 py-2 text-xs font-semibold">
-                        <input type="text" id="new-srv-desc" required placeholder="Deskripsi singkat pekerjaan..." class="sm:col-span-2 glass-input rounded-xl px-3 py-2 text-xs">
-                        <button type="submit" class="btn-indigo-grad text-white font-bold py-2.5 px-4 rounded-xl text-xs">Simpan Layanan</button>
-                    </div>
-                </form>
-
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-display font-bold text-xs text-slate-900">Kelola Layanan Aktif (Update &amp; Delete)</h4>
-                        <button type="button" onclick="resetServicesDefault()" class="text-[11px] font-bold text-indigo-600 underline">Reset Default</button>
-                    </div>
-                    <div id="admin-services-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
-                </div>
-            </div>
-
-            <!-- Admin Edit Website Panel -->
-            <form id="dash-panel-website" class="dash-panel hidden space-y-3.5">
-                <div class="glass-subcard rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Nama Brand Website</label>
-                        <input type="text" id="web-brand" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Status / Area Layanan</label>
-                        <input type="text" id="web-area" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Judul Banner Utama</label>
-                        <input type="text" id="web-hero-title" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Nomor Hotline Darurat</label>
-                        <input type="text" id="web-hotline" required class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Deskripsi Banner Utama</label>
-                        <textarea id="web-hero-sub" rows="2" required class="glass-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-800 mb-1">Teks Footer / Komitmen</label>
-                        <input type="text" id="web-goal-desc" required class="glass-input w-full rounded-xl px-3 py-2 text-xs">
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <button type="button" onclick="resetWebsiteDefault()" class="btn-glass-pill font-bold py-2.5 px-4 rounded-xl text-xs">Reset Default</button>
-                    <button type="submit" class="btn-indigo-grad text-white font-bold py-2.5 px-6 rounded-xl text-xs">Simpan Perubahan Website</button>
-                </div>
-            </form>
-
-            <!-- Technicians Panel -->
-            <div id="dash-panel-techs" class="dash-panel hidden space-y-4">
-                <form id="add-tech-form" class="glass-subcard rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Teknisi</label>
-                        <input type="text" id="new-tech-name" required placeholder="Agus Setiawan" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Spesialisasi</label>
-                        <input type="text" id="new-tech-role" required placeholder="Spesialis AC & Listrik" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Status</label>
-                        <select id="new-tech-status" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
-                            <option value="Siaga">Siaga</option>
-                            <option value="Bertugas">Bertugas</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn-indigo-grad text-white font-bold py-2 px-4 rounded-xl text-xs">+ Tambah Teknisi</button>
-                </form>
-                <div id="admin-techs-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-            </div>
-
-            <!-- Supabase Backend Configuration Panel -->
-            <div id="dash-panel-supabase" class="dash-panel hidden space-y-4">
-                <form id="supabase-config-form" class="glass-subcard rounded-2xl p-4 space-y-3">
-                    <h4 class="font-display font-bold text-xs text-slate-900">Koneksi Backend Supabase (Untuk GitHub Pages)</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-800 mb-1">Supabase Project URL</label>
-                            <input type="url" id="sb-url" placeholder="https://xyzcompany.supabase.co" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-800 mb-1">Supabase Anon Key</label>
-                            <input type="password" id="sb-anon-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="glass-input w-full rounded-xl px-3 py-2 text-xs font-mono">
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <button type="button" onclick="syncFromSupabase()" class="btn-glass-pill text-indigo-700 font-bold py-2 px-4 rounded-xl text-xs">↻ Tarik Data dari Supabase</button>
-                        <button type="submit" class="btn-indigo-grad text-white font-bold py-2 px-5 rounded-xl text-xs">Simpan Koneksi Supabase</button>
-                    </div>
-                </form>
-                <div class="glass-subcard rounded-2xl p-4 text-xs space-y-1.5">
-                    <p class="font-bold text-slate-900">SQL Tabel Supabase yang Direkomendasikan:</p>
-                    <pre class="bg-slate-900/90 text-indigo-100 p-3 rounded-xl overflow-x-auto text-[11px] font-mono">create table services (id text primary key, sku text, category text, category_label text, title text, description text, price int8, unit text, icon text);
-create table orders (code text primary key, customer text, phone text, service text, schedule text, address text, maps_url text, survey_fee int8, total int8, status text, technician text);
-create table site_settings (key text primary key, payload jsonb);</pre>
-                </div>
-            </div>
+      <div class="service-item" data-cat="favorit">
+        <div class="service-top">
+          <div class="service-icon">🚰</div>
+          <span class="service-price">Mulai Rp 60rb</span>
         </div>
-    </div>
+        <div class="service-name">Ledeng, Pipa & Saluran Mampet</div>
+        <p class="service-desc">Perbaikan kran bocor, pompa air, saluran wastafel/WC mampet, dan talang air.</p>
+        <button type="button" class="btn-order-sm" data-service="Ledeng, Pipa & Saluran Mampet">Pesan via WhatsApp</button>
+      </div>
 
-    <!-- ==================== SLIDE-OVER DRAWER: EDIT PROFIL PENGGUNA ==================== -->
-    <div id="profile-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm">
-        <div class="fixed inset-y-0 right-0 max-w-md w-full app-shell rounded-l-3xl p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between pb-4 border-b border-white/70">
-                    <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">Akun Pelanggan</span>
-                        <h3 class="font-display font-extrabold text-lg text-slate-900">Edit Profil</h3>
-                    </div>
-                    <button type="button" onclick="closeProfileDrawer()" class="w-8 h-8 rounded-xl btn-glass-pill flex items-center justify-center text-slate-700">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <form id="form-edit-profile" class="mt-4 space-y-3.5">
-                    <div class="glass-subcard rounded-2xl p-4 space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-800 mb-1">Nama Lengkap</label>
-                            <input type="text" id="prof-name" required class="glass-input w-full rounded-xl px-3.5 py-2 text-xs font-semibold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-800 mb-1">Nomor WhatsApp</label>
-                            <input type="tel" id="prof-phone" required class="glass-input w-full rounded-xl px-3.5 py-2 text-xs font-semibold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-800 mb-1">Email</label>
-                            <input type="email" id="prof-email" class="glass-input w-full rounded-xl px-3.5 py-2 text-xs font-semibold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-800 mb-1">Alamat Rumah Utama</label>
-                            <textarea id="prof-address" rows="3" required class="glass-input w-full rounded-xl px-3.5 py-2 text-xs font-semibold"></textarea>
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full btn-indigo-grad text-white font-bold py-3 rounded-xl text-xs">Simpan Perubahan Profil</button>
-                </form>
-            </div>
-
-            <div id="profile-toast" class="hidden mt-4 p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">✓ Profil berhasil disimpan!</div>
+      <div class="service-item" data-cat="all">
+        <div class="service-top">
+          <div class="service-icon">🏠</div>
+          <span class="service-price">Borongan / Harian</span>
         </div>
-    </div>
+        <div class="service-name">Atap Bocor & Renovasi Bangunan</div>
+        <p class="service-desc">Perbaikan genteng bocor, plester, cat tembok, keramik lantai, dan kanopi.</p>
+        <button type="button" class="btn-order-sm" data-service="Atap Bocor & Renovasi Bangunan">Pesan via WhatsApp</button>
+      </div>
 
-    <!-- ==================== MODAL KONFIRMASI PESANAN ==================== -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4">
-        <div class="glass-card rounded-3xl max-w-md w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-3">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center">
-                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-                </div>
-                <button id="close-modal-btn" class="w-8 h-8 rounded-full btn-glass-pill flex items-center justify-center text-slate-600">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <h3 class="font-display font-extrabold text-xl text-slate-900">Pesanan Berhasil Dibuat!</h3>
-            <p class="text-xs text-slate-600 mt-1">Teknisi terdekat akan segera menghubungi Anda via WhatsApp.</p>
-
-            <div class="mt-4 glass-subcard rounded-2xl p-4 space-y-2 text-xs">
-                <div class="flex justify-between items-center pb-2 border-b border-white/80">
-                    <span class="text-slate-500">Kode Booking:</span>
-                    <div class="flex items-center gap-2">
-                        <span id="modal-booking-code" class="font-mono font-extrabold text-indigo-700 bg-white px-2.5 py-0.5 rounded">BR-84920</span>
-                        <button type="button" id="copy-code-btn" class="text-indigo-600 font-bold underline">Salin</button>
-                    </div>
-                </div>
-                <div class="flex justify-between"><span class="text-slate-500">Pemesan:</span><span id="modal-name" class="font-bold">-</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Layanan:</span><span id="modal-service" class="font-bold text-right">-</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Jadwal:</span><span id="modal-schedule" class="font-bold text-right">-</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Biaya Survei:</span><span id="modal-survey-fee" class="font-bold text-indigo-600">Rp 0</span></div>
-                <div class="flex justify-between items-center"><span class="text-slate-500">Lokasi Maps:</span><a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 underline flex items-center gap-1">Buka Google Maps ↗</a></div>
-                <div class="flex justify-between pt-2 border-t border-white/80">
-                    <span class="font-bold">Total Estimasi:</span>
-                    <span id="modal-total" class="font-display font-extrabold text-sm text-indigo-700">-</span>
-                </div>
-            </div>
-            <p id="copy-feedback" class="text-xs text-emerald-700 font-bold mt-2 hidden">✓ Kode booking disalin!</p>
-            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <a id="modal-wa-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>Kirim Lokasi ke WA</span>
-                </a>
-                <button type="button" id="modal-done-btn" class="btn-indigo-grad text-white font-bold py-3 px-4 rounded-xl text-xs">Selesai &amp; Tutup</button>
-            </div>
+      <div class="service-item" data-cat="favorit">
+        <div class="service-top">
+          <div class="service-icon">🚪</div>
+          <span class="service-price">Mulai Rp 55rb</span>
         </div>
+        <div class="service-name">Kayu, Pintu & Furnitur</div>
+        <p class="service-desc">Perbaikan engsel pintu macet, kunci rusak, lemari, plafon, dan kusen kayu.</p>
+        <button type="button" class="btn-order-sm" data-service="Kayu, Pintu & Furnitur">Pesan via WhatsApp</button>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        Layanan tidak ditemukan. Klik di sini untuk tanya langsung ke WhatsApp kami.
+      </div>
     </div>
+  </section>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-    <script>
-        lucide.createIcons();
+  <!-- Floating WhatsApp Button -->
+  <button type="button" id="btnFloatingWA" class="floating-wa">
+    <span>💬</span> Chat WA: 0857-2649-2344
+  </button>
 
-        const defaultProfile = {
-            name: 'Budi Santoso',
-            phone: '081234567890',
-            email: 'budi.santoso@email.com',
-            address: 'Jl. Kaliurang KM 7, Condongcatur, Sleman, Yogyakarta'
-        };
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-glass">Nomor 085726492344 disalin!</div>
 
-        const defaultServices = [
-            { id: 'listrik-korslet', sku: 'SRV-EL01', category: 'listrik', categoryLabel: 'Listrik', title: 'Perbaikan Korsleting & Panel MCB', desc: 'Pelacakan jalur korslet, ganti MCB rusak, & penyeimbangan daya.', price: 95000, unit: 'titik', icon: 'zap' },
-            { id: 'ledeng-mampet', sku: 'SRV-PL02', category: 'ledeng', categoryLabel: 'Ledeng', title: 'Atasi Saluran Air & Wastafel Mampet', desc: 'Pembersihan sumbatan pipa kamar mandi, wastafel, & talang.', price: 120000, unit: 'titik', icon: 'droplets' },
-            { id: 'ac-cuci', sku: 'SRV-AC03', category: 'ac', categoryLabel: 'Servis AC', title: 'Cuci AC Split & Cek Tekanan Freon', desc: 'Pembersihan menyeluruh indoor & outdoor serta cek ampere.', price: 75000, unit: 'unit', icon: 'snowflake' },
-            { id: 'cat-bocor', sku: 'SRV-RF04', category: 'cat', categoryLabel: 'Cat & Atap', title: 'Tambal Atap Bocor & Waterproofing', desc: 'Pelapisan anti bocor dak beton dan perbaikan genteng melorot.', price: 175000, unit: 'area', icon: 'umbrella' },
-            { id: 'kayu-kunci', sku: 'SRV-WD05', category: 'kayu', categoryLabel: 'Kayu & Kunci', title: 'Ganti Handle Kunci, Engsel & Pintu', desc: 'Perbaikan pintu seret, ganti silinder kunci, & pasang smart lock.', price: 85000, unit: 'pintu', icon: 'key-round' },
-            { id: 'listrik-lampu', sku: 'SRV-EL06', category: 'listrik', categoryLabel: 'Listrik', title: 'Instalasi Stop Kontak & Lampu Gantung', desc: 'Penambahan titik stop kontak baru dan pemasangan lampu hias.', price: 80000, unit: 'titik', icon: 'lightbulb' }
-        ];
+  <script>
+    (function () {
+      const WA_NUMBER = "6285726492344";
+      const WA_DISPLAY = "085726492344";
+      let toastTimer = null;
+      let currentArea = "Yogyakarta & Sleman";
+      let currentTab = "all";
 
-        const defaultWebsite = {
-            brand: 'BeresRumah',
-            area: 'Layanan Siaga 24 Jam • Sleman & DIY',
-            heroTitle: 'Selamat Datang, Budi Santoso 👋',
-            heroSub: 'Kelola kebutuhan perawatan rumah, pantau estimasi biaya transparan, dan panggil tukang profesional bergaransi dalam satu tempat.',
-            goalDesc: 'Pesan tukang terpercaya dengan garansi pengerjaan 30 hari & hotline darurat 0812-8899-7766.',
-            hotline: '0812-8899-7766'
-        };
+      const areas = [
+        "Yogyakarta & Sleman",
+        "Kota Yogyakarta",
+        "Sleman",
+        "Bantul",
+        "Gunungkidul",
+        "Kulon Progo"
+      ];
+      let areaIndex = 0;
 
-        const defaultOrders = [
-            { code: 'BR-74812', customer: 'Nadia Kusuma', phone: '081392001122', service: 'Perbaikan Korsleting & Panel MCB (1x)', schedule: '2026-12-14 • Malam Darurat', address: 'Jl. Palagan No. 45, Sleman', maps_url: 'https://www.google.com/maps/search/?api=1&query=Jl.+Palagan+No.+45+Sleman', survey_fee: 25000, total: 170000, status: 'Diproses', technician: 'Hendra Wijaya' },
-            { code: 'BR-61904', customer: 'Rizky Pratama', phone: '085711223344', service: 'Cuci AC Split & Cek Tekanan Freon (3x)', schedule: '2026-12-15 • Pagi', address: 'Perum Casa Grande B-12, Sleman', maps_url: 'https://www.google.com/maps/search/?api=1&query=Perum+Casa+Grande+Sleman', survey_fee: 0, total: 225000, status: 'Menunggu', technician: 'Belum Ditugaskan' }
-        ];
+      /* Fungsi Toast */
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+      }
 
-        const defaultTechnicians = [
-            { id: 'tech-1', name: 'Hendra Wijaya', role: 'Spesialis Listrik & Panel', status: 'Siaga', rating: '4.98' },
-            { id: 'tech-2', name: 'Dimas Prasetyo', role: 'Teknisi AC & Pendingin', status: 'Siaga', rating: '4.95' },
-            { id: 'tech-3', name: 'Slamet Riyadi', role: 'Ahli Ledeng & Atap', status: 'Bertugas', rating: '4.97' }
-        ];
-
-        const categoryNames = {
-            listrik: 'Listrik & Elektronik',
-            ledeng: 'Ledeng & Pipa',
-            ac: 'AC & Pendingin',
-            cat: 'Cat & Renovasi',
-            kayu: 'Kayu & Kunci'
-        };
-
-        const categoryIcons = { listrik: 'zap', ledeng: 'droplets', ac: 'snowflake', cat: 'paint-roller', kayu: 'key-round' };
-
-        let userProfile = JSON.parse(localStorage.getItem('br_profile')) || { ...defaultProfile };
-        let servicesData = JSON.parse(localStorage.getItem('br_services')) || JSON.parse(JSON.stringify(defaultServices));
-        let websiteConfig = JSON.parse(localStorage.getItem('br_website')) || { ...defaultWebsite };
-        let ordersData = JSON.parse(localStorage.getItem('br_orders')) || JSON.parse(JSON.stringify(defaultOrders));
-        let techniciansData = JSON.parse(localStorage.getItem('br_techs')) || JSON.parse(JSON.stringify(defaultTechnicians));
-        let isAdminAuthenticated = sessionStorage.getItem('br_admin_auth') === 'true';
-        let supabaseConfig = JSON.parse(localStorage.getItem('br_supabase_cfg')) || { url: '', anonKey: '' };
-        let currentFilter = 'all';
-
-        function isSupabaseConfigured() {
-            return Boolean(supabaseConfig.url && supabaseConfig.anonKey);
+      /* Fungsi Buka WhatsApp Anti-Popup Blocker */
+      function bukaWA(pesan) {
+        const fullText = `${pesan} (Area: ${currentArea})`;
+        const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(fullText)}`;
+        showToast('Membuka WhatsApp...');
+        let win = null;
+        try {
+          win = window.open(url, '_blank');
+        } catch (e) {
+          win = null;
         }
-
-        function updateSupabasePill() {
-            const pill = document.getElementById('supabase-status-pill');
-            if (!pill) return;
-            if (isSupabaseConfigured()) {
-                pill.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-emerald-100/90 text-emerald-800 border border-emerald-200';
-                pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>SUPABASE CONNECTED';
-            } else {
-                pill.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-amber-100/90 text-amber-800 border border-amber-200';
-                pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>LOCAL MODE';
-            }
+        if (!win) {
+          window.location.href = url;
         }
+      }
 
-        async function sbRequest(table, method = 'GET', body = null, query = '') {
-            if (!isSupabaseConfigured()) return null;
-            const baseUrl = supabaseConfig.url.replace(/\/+$/, '');
-            const endpoint = `${baseUrl}/rest/v1/${table}${query}`;
-            const headers = {
-                'apikey': supabaseConfig.anonKey,
-                'Authorization': `Bearer ${supabaseConfig.anonKey}`,
-                'Content-Type': 'application/json',
-                'Prefer': 'resolution=merge-duplicates,return=representation'
-            };
-            const res = await fetch(endpoint, {
-                method,
-                headers,
-                body: body ? JSON.stringify(body) : null
-            });
-            if (!res.ok) throw new Error(`Supabase ${table} error: ${res.status}`);
-            return method === 'DELETE' ? true : await res.json();
+      /* Fungsi Salin Nomor dengan Fallback */
+      function copyWA() {
+        const onCopied = () => showToast(`Nomor ${WA_DISPLAY} berhasil disalin!`);
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(WA_DISPLAY).then(onCopied).catch(() => fallbackCopy());
+        } else {
+          fallbackCopy();
         }
-
-        function mapServiceRow(row) {
-            return {
-                id: row.id,
-                sku: row.sku || 'SRV-001',
-                category: row.category || 'listrik',
-                categoryLabel: row.category_label || row.categoryLabel || 'Listrik',
-                title: row.title,
-                desc: row.description || row.desc || '',
-                price: Number(row.price) || 0,
-                unit: row.unit || 'unit',
-                icon: row.icon || 'wrench'
-            };
+        function fallbackCopy() {
+          const ta = document.createElement('textarea');
+          ta.value = WA_DISPLAY;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, WA_DISPLAY.length);
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          if (ok) onCopied();
+          else showToast(`Nomor WhatsApp: ${WA_DISPLAY}`);
         }
+      }
 
-        function toServiceRow(srv) {
-            return {
-                id: srv.id,
-                sku: srv.sku,
-                category: srv.category,
-                category_label: srv.categoryLabel,
-                title: srv.title,
-                description: srv.desc,
-                price: Number(srv.price),
-                unit: srv.unit,
-                icon: srv.icon || 'wrench'
-            };
-        }
+      /* Fungsi Filter Layanan */
+      function updateServicesView() {
+        const input = document.getElementById('searchService');
+        const q = input ? input.value.toLowerCase().trim() : '';
+        const cards = document.querySelectorAll('.service-item');
+        let visibleCount = 0;
 
-        window.syncFromSupabase = async function() {
-            if (!isSupabaseConfigured()) return;
-            try {
-                const srvRows = await sbRequest('services', 'GET', null, '?select=*');
-                if (Array.isArray(srvRows) && srvRows.length > 0) {
-                    servicesData = srvRows.map(mapServiceRow);
-                    localStorage.setItem('br_services', JSON.stringify(servicesData));
-                }
-
-                const ordRows = await sbRequest('orders', 'GET', null, '?select=*');
-                if (Array.isArray(ordRows) && ordRows.length > 0) {
-                    ordersData = ordRows;
-                    localStorage.setItem('br_orders', JSON.stringify(ordersData));
-                }
-
-                const webRows = await sbRequest('site_settings', 'GET', null, '?key=eq.website&select=payload');
-                if (Array.isArray(webRows) && webRows[0]?.payload) {
-                    websiteConfig = { ...defaultWebsite, ...webRows[0].payload };
-                    localStorage.setItem('br_website', JSON.stringify(websiteConfig));
-                }
-
-                syncWebsiteToUI();
-                renderServicesTable();
-                populateServiceDropdown(document.getElementById('calc-category').value);
-                renderAdminOrders();
-                showAdminToast('✓ Data tersinkronisasi dari Supabase!');
-            } catch (err) {
-                console.warn(err);
-                showAdminToast('⚠ Gagal sinkron Supabase, memakai data lokal.');
-            }
-        };
-
-        function formatRupiah(num) {
-            return 'Rp ' + Number(num).toLocaleString('id-ID');
-        }
-
-        function syncProfileToUI() {
-            const initials = userProfile.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'BS';
-            document.getElementById('topbar-avatar').textContent = initials;
-            document.getElementById('topbar-user-name').textContent = userProfile.name;
-
-            document.getElementById('cust-name').value = userProfile.name;
-            document.getElementById('cust-phone').value = userProfile.phone;
-            document.getElementById('cust-address').value = userProfile.address;
-
-            document.getElementById('prof-name').value = userProfile.name;
-            document.getElementById('prof-phone').value = userProfile.phone;
-            document.getElementById('prof-email').value = userProfile.email || '';
-            document.getElementById('prof-address').value = userProfile.address;
-        }
-
-        function syncWebsiteToUI() {
-            document.getElementById('site-brand-name').textContent = websiteConfig.brand;
-            document.title = `${websiteConfig.brand} - Dashboard & Layanan Tukang Panggilan`;
-            document.getElementById('site-area-badge').textContent = websiteConfig.area;
-            document.getElementById('site-hero-title').textContent = websiteConfig.heroTitle;
-            document.getElementById('site-hero-subtitle').textContent = websiteConfig.heroSub;
-            document.getElementById('site-goal-desc').innerHTML = `${websiteConfig.goalDesc} • Hotline: <strong id="footer-hotline">${websiteConfig.hotline}</strong>`;
-
-            document.getElementById('web-brand').value = websiteConfig.brand;
-            document.getElementById('web-area').value = websiteConfig.area;
-            document.getElementById('web-hero-title').value = websiteConfig.heroTitle;
-            document.getElementById('web-hero-sub').value = websiteConfig.heroSub;
-            document.getElementById('web-goal-desc').value = websiteConfig.goalDesc;
-            document.getElementById('web-hotline').value = websiteConfig.hotline;
-        }
-
-        function showAdminToast(message = '✓ Tersimpan!') {
-            const toast = document.getElementById('admin-toast');
-            if (!toast) return;
-            toast.textContent = message;
-            toast.classList.remove('hidden');
-            clearTimeout(window._adminToastTimer);
-            window._adminToastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2600);
-        }
-
-        // PROFILE DRAWER HANDLERS
-        window.openProfileDrawer = function() {
-            syncProfileToUI();
-            document.getElementById('profile-toast').classList.add('hidden');
-            document.getElementById('profile-drawer-backdrop').classList.remove('hidden');
-        };
-
-        window.closeProfileDrawer = function() {
-            document.getElementById('profile-drawer-backdrop').classList.add('hidden');
-        };
-
-        document.getElementById('profile-drawer-backdrop').addEventListener('click', (e) => {
-            if (e.target.id === 'profile-drawer-backdrop') closeProfileDrawer();
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const matchSearch = text.includes(q);
+          const matchTab = currentTab === 'all' || card.dataset.cat === 'favorit';
+          const show = matchSearch && matchTab;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visibleCount++;
         });
 
-        document.getElementById('form-edit-profile').addEventListener('submit', (e) => {
+        const empty = document.getElementById('emptyState');
+        if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none';
+
+        const title = document.getElementById('serviceSectionTitle');
+        if (title) {
+          title.textContent = `Pilihan Layanan Tukang Panggilan Jogja (${visibleCount})`;
+        }
+      }
+
+      /* Event Listener Semua Tombol */
+      document.addEventListener('DOMContentLoaded', () => {
+        /* 1. Header Copy & Badge */
+        document.getElementById('btnCopyTop').addEventListener('click', copyWA);
+        document.getElementById('badgeWA').addEventListener('click', copyWA);
+
+        /* 2. Header Minimize / Collapse */
+        const shell = document.getElementById('glassShell');
+        const btnCollapse = document.getElementById('btnCollapse');
+        btnCollapse.addEventListener('click', () => {
+          const isCollapsed = shell.classList.toggle('collapsed');
+          btnCollapse.textContent = isCollapsed ? '+' : '—';
+          showToast(isCollapsed ? 'Panel dilipat' : 'Panel dibuka');
+        });
+
+        /* 3. Primary & Secondary Buttons */
+        document.getElementById('btnPrimary').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan jasa tukang panggilan.');
+        });
+        document.getElementById('btnSecondary').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin konsultasi gratis terlebih dahulu.');
+        });
+
+        /* 4. Circle Buttons */
+        document.getElementById('btnCirclePlus').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya butuh bantuan cepat tukang panggilan.');
+        });
+        document.getElementById('btnCircleCopy').addEventListener('click', copyWA);
+
+        /* 5. Search Bar */
+        const searchInput = document.getElementById('searchService');
+        searchInput.addEventListener('input', updateServicesView);
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
             e.preventDefault();
-            userProfile = {
-                name: document.getElementById('prof-name').value.trim() || defaultProfile.name,
-                phone: document.getElementById('prof-phone').value.trim() || defaultProfile.phone,
-                email: document.getElementById('prof-email').value.trim(),
-                address: document.getElementById('prof-address').value.trim() || defaultProfile.address
-            };
-            localStorage.setItem('br_profile', JSON.stringify(userProfile));
-            syncProfileToUI();
-            const profToast = document.getElementById('profile-toast');
-            profToast.classList.remove('hidden');
-            setTimeout(() => profToast.classList.add('hidden'), 2400);
+            updateServicesView();
+            document.querySelector('.services-panel').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+        document.getElementById('btnSearchGo').addEventListener('click', () => {
+          updateServicesView();
+          document.querySelector('.services-panel').scrollIntoView({ behavior: 'smooth' });
+          const q = searchInput.value.trim();
+          showToast(q ? `Mencari: "${q}"` : 'Menampilkan semua layanan');
         });
 
-        function updateDashboardMetrics() {
-            const pendingCount = ordersData.filter(o => o.status !== 'Selesai').length;
-            const badge = document.getElementById('nav-pending-badge');
-            if (badge) badge.textContent = pendingCount;
-
-            const kpiServices = document.getElementById('kpi-card-services');
-            if (kpiServices) kpiServices.textContent = servicesData.length;
-
-            const readyTechs = techniciansData.filter(t => t.status === 'Siaga').length;
-            const kpiTechs = document.getElementById('kpi-card-techs');
-            if (kpiTechs) kpiTechs.textContent = readyTechs;
-
-            const kpiOrders = document.getElementById('kpi-card-orders');
-            if (kpiOrders) kpiOrders.textContent = ordersData.length;
-
-            const avgPrice = servicesData.length
-                ? Math.round(servicesData.reduce((sum, s) => sum + (Number(s.price) || 0), 0) / servicesData.length / 1000)
-                : 0;
-            const kpiAvg = document.getElementById('kpi-card-avg');
-            if (kpiAvg) kpiAvg.textContent = `Rp ${avgPrice}rb`;
-
-            const totalRev = ordersData.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
-            const railRev = document.getElementById('rail-revenue-text');
-            if (railRev) railRev.textContent = formatRupiah(totalRev || 4890000);
-
-            const activityEl = document.getElementById('recent-activity-list');
-            if (activityEl) {
-                activityEl.innerHTML = '';
-                ordersData.slice(0, 3).forEach(ord => {
-                    const item = document.createElement('div');
-                    item.className = 'flex items-center justify-between gap-2 p-2 rounded-xl bg-white/55 border border-white/75';
-                    item.innerHTML = `
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-900 truncate">${ord.customer} • <span class="font-mono text-indigo-700">${ord.code}</span></p>
-                            <p class="text-[10px] text-slate-500 truncate">${ord.service}</p>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${ord.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : ord.status === 'Diproses' ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-700'}">${ord.status}</span>
-                    `;
-                    activityEl.appendChild(item);
-                });
-            }
-            lucide.createIcons();
-        }
-
-        function renderServicesTable() {
-            const tbody = document.getElementById('services-table-body');
-            const query = (document.getElementById('table-search-input').value || document.getElementById('global-search-input').value || '').toLowerCase();
-            const sortVal = document.getElementById('table-sort-select').value;
-
-            let list = servicesData.filter(item => {
-                const matchCat = currentFilter === 'all' || item.category === currentFilter;
-                const matchText = item.title.toLowerCase().includes(query) || (item.sku || '').toLowerCase().includes(query) || item.categoryLabel.toLowerCase().includes(query);
-                return matchCat && matchText;
-            });
-
-            if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
-            if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
-
-            tbody.innerHTML = '';
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">Tidak ada layanan ditemukan.</td></tr>`;
-                return;
-            }
-
-            list.forEach((srv, idx) => {
-                const tr = document.createElement('tr');
-                tr.className = 'table-row-glass';
-                tr.innerHTML = `
-                    <td class="py-3 px-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-white/80 border border-white flex items-center justify-center text-indigo-600 shadow-sm shrink-0">
-                                <i data-lucide="${srv.icon || 'wrench'}" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <p class="font-bold text-slate-900">${srv.title}</p>
-                                <p class="text-[10px] font-mono text-slate-500">SKU: ${srv.sku || 'SRV-0' + (idx + 1)}</p>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-3 px-3 font-extrabold text-slate-900 whitespace-nowrap">
-                        ${formatRupiah(srv.price)}<span class="text-[10px] font-normal text-slate-500">/${srv.unit}</span>
-                    </td>
-                    <td class="py-3 px-3 hidden sm:table-cell text-slate-700 font-medium">
-                        ${srv.categoryLabel}
-                    </td>
-                    <td class="py-3 px-3 hidden md:table-cell">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100/90 text-emerald-700">
-                            Tersedia
-                        </span>
-                    </td>
-                    <td class="py-3 px-3 text-right whitespace-nowrap">
-                        <div class="inline-flex items-center gap-1.5">
-                            <button type="button" onclick="selectServiceForCalc('${srv.category}', '${srv.id}')" class="btn-indigo-grad text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">
-                                Pilih
-                            </button>
-                            <button type="button" onclick="openAdminPanel('services')" class="p-1.5 rounded-lg btn-glass-pill text-slate-600 hover:text-indigo-700" title="CRUD Khusus Admin">
-                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-            updateDashboardMetrics();
-            if (typeof renderAdminServicesList === 'function') renderAdminServicesList();
-            lucide.createIcons();
-        }
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('active', 'font-bold', 'text-indigo-700', 'bg-white/80', 'shadow-sm');
-                    b.classList.add('font-semibold', 'text-slate-600');
-                });
-                btn.classList.add('active', 'font-bold', 'text-indigo-700', 'bg-white/80', 'shadow-sm');
-                btn.classList.remove('font-semibold', 'text-slate-600');
-                currentFilter = btn.dataset.filter;
-                renderServicesTable();
-            });
+        /* 6. Location Pill Selector */
+        const locPill = document.getElementById('locationPill');
+        const locText = document.getElementById('locationText');
+        locPill.addEventListener('click', () => {
+          areaIndex = (areaIndex + 1) % areas.length;
+          currentArea = areas[areaIndex];
+          locText.textContent = currentArea;
+          showToast(`Area dipilih: ${currentArea}`);
         });
 
-        document.getElementById('table-search-input').addEventListener('input', renderServicesTable);
-        document.getElementById('global-search-input').addEventListener('input', renderServicesTable);
-        document.getElementById('table-sort-select').addEventListener('change', renderServicesTable);
-
-        document.addEventListener('keydown', (e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                document.getElementById('global-search-input').focus();
-            }
+        /* 7. Segmented Tabs */
+        const tabAll = document.getElementById('tabAll');
+        const tabFast = document.getElementById('tabFast');
+        tabAll.addEventListener('click', () => {
+          currentTab = 'all';
+          tabAll.classList.add('active');
+          tabFast.classList.remove('active');
+          updateServicesView();
+          showToast('Menampilkan semua layanan');
+        });
+        tabFast.addEventListener('click', () => {
+          currentTab = 'favorit';
+          tabFast.classList.add('active');
+          tabAll.classList.remove('active');
+          updateServicesView();
+          showToast('Menampilkan layanan Cepat 24 Jam');
         });
 
-        const mobileSidebarBtn = document.getElementById('mobile-sidebar-btn');
-        const sidebarNav = document.getElementById('sidebar-nav');
-        if (mobileSidebarBtn && sidebarNav) {
-            mobileSidebarBtn.addEventListener('click', () => {
-                sidebarNav.classList.toggle('hidden');
-                sidebarNav.classList.toggle('flex');
-            });
+        /* 8. Widget Kanan Atas */
+        document.getElementById('btnMiniLogo').addEventListener('click', () => {
+          document.querySelector('.services-panel').scrollIntoView({ behavior: 'smooth' });
+          showToast('Melihat daftar layanan tukang');
+        });
+        document.getElementById('btnOrb').addEventListener('click', () => {
+          showToast('Teknisi Jogja ONLINE — siap berangkat!');
+        });
+
+        /* 9. Quick WA Input + Tombol Plus Ungu */
+        const quickInput = document.getElementById('waQuickInput');
+        function kirimKeluhanCepat() {
+          const keluhan = quickInput.value.trim();
+          if (!keluhan) {
+            bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan tukang panggilan.');
+          } else {
+            bukaWA(`Halo Tukang Panggilan Jogja, saya ingin pesan tukang untuk keluhan: ${keluhan}`);
+          }
         }
-
-        function renderAdminServicesList() {
-            const listEl = document.getElementById('admin-services-list');
-            if (!listEl) return;
-            listEl.innerHTML = '';
-
-            servicesData.forEach((srv, idx) => {
-                const card = document.createElement('div');
-                card.className = 'glass-subcard rounded-2xl p-3 space-y-2 text-xs';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[10px] font-bold text-indigo-700 bg-white/80 px-2 py-0.5 rounded">${srv.sku || 'SRV'}</span>
-                        <button type="button" onclick="deleteService(${idx})" class="text-rose-600 hover:underline font-bold text-[11px]">Hapus</button>
-                    </div>
-                    <input type="text" value="${srv.title.replace(/"/g, '&quot;')}" onchange="updateServiceField(${idx}, 'title', this.value)" class="glass-input w-full rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900">
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="number" value="${srv.price}" min="5000" step="5000" onchange="updateServiceField(${idx}, 'price', this.value)" class="glass-input w-full rounded-lg px-2.5 py-1 text-xs font-semibold">
-                        <input type="text" value="${srv.unit}" onchange="updateServiceField(${idx}, 'unit', this.value)" class="glass-input w-full rounded-lg px-2.5 py-1 text-xs font-semibold">
-                    </div>
-                `;
-                listEl.appendChild(card);
-            });
-        }
-
-        window.updateServiceField = async function(idx, field, val) {
-            if (!isAdminAuthenticated) { openAdminPanel('services'); return; }
-            if (!servicesData[idx]) return;
-            servicesData[idx][field] = field === 'price' ? Math.max(0, Number(val) || 0) : val.trim();
-            localStorage.setItem('br_services', JSON.stringify(servicesData));
-            try { await sbRequest('services', 'POST', [toServiceRow(servicesData[idx])]); } catch (err) {}
-            renderServicesTable();
-            populateServiceDropdown(document.getElementById('calc-category').value);
-            showAdminToast('✓ Layanan diperbarui!');
-        };
-
-        window.deleteService = async function(idx) {
-            if (!isAdminAuthenticated) { openAdminPanel('services'); return; }
-            const removed = servicesData[idx];
-            if (!removed) return;
-            servicesData.splice(idx, 1);
-            localStorage.setItem('br_services', JSON.stringify(servicesData));
-            try { await sbRequest('services', 'DELETE', null, `?id=eq.${encodeURIComponent(removed.id)}`); } catch (err) {}
-            renderServicesTable();
-            populateServiceDropdown(document.getElementById('calc-category').value);
-            showAdminToast('✓ Layanan dihapus.');
-        };
-
-        window.resetServicesDefault = async function() {
-            if (!isAdminAuthenticated) { openAdminPanel('services'); return; }
-            servicesData = JSON.parse(JSON.stringify(defaultServices));
-            localStorage.setItem('br_services', JSON.stringify(servicesData));
-            try { await sbRequest('services', 'POST', servicesData.map(toServiceRow)); } catch (e) {}
-            renderServicesTable();
-            populateServiceDropdown(document.getElementById('calc-category').value);
-            showAdminToast('✓ Layanan direset ke pengaturan awal.');
-        };
-
-        document.getElementById('add-service-form').addEventListener('submit', async (e) => {
+        document.getElementById('btnQuickWA').addEventListener('click', kirimKeluhanCepat);
+        quickInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
             e.preventDefault();
-            if (!isAdminAuthenticated) { openAdminPanel('services'); return; }
-            const cat = document.getElementById('new-srv-cat').value;
-            const title = document.getElementById('new-srv-title').value.trim();
-            const price = Math.max(10000, Number(document.getElementById('new-srv-price').value) || 50000);
-            const unit = document.getElementById('new-srv-unit').value.trim() || 'unit';
-            const desc = document.getElementById('new-srv-desc').value.trim();
-
-            const newSrv = {
-                id: `${cat}-${Date.now()}`,
-                sku: `SRV-${cat.substring(0, 2).toUpperCase()}${String(servicesData.length + 1).padStart(2, '0')}`,
-                category: cat,
-                categoryLabel: categoryNames[cat] || 'Umum',
-                title,
-                desc,
-                price,
-                unit,
-                icon: categoryIcons[cat] || 'wrench'
-            };
-
-            servicesData.push(newSrv);
-            localStorage.setItem('br_services', JSON.stringify(servicesData));
-            try { await sbRequest('services', 'POST', [toServiceRow(newSrv)]); } catch (err) {}
-            e.target.reset();
-            document.getElementById('new-srv-unit').value = 'unit';
-            renderServicesTable();
-            populateServiceDropdown(document.getElementById('calc-category').value);
-            showAdminToast('✓ Layanan baru ditambahkan!');
+            kirimKeluhanCepat();
+          }
         });
 
-        document.getElementById('dash-panel-website').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdminAuthenticated) { openAdminPanel('website'); return; }
-            websiteConfig = {
-                brand: document.getElementById('web-brand').value.trim() || defaultWebsite.brand,
-                area: document.getElementById('web-area').value.trim() || defaultWebsite.area,
-                heroTitle: document.getElementById('web-hero-title').value.trim() || defaultWebsite.heroTitle,
-                heroSub: document.getElementById('web-hero-sub').value.trim() || defaultWebsite.heroSub,
-                goalDesc: document.getElementById('web-goal-desc').value.trim() || defaultWebsite.goalDesc,
-                hotline: document.getElementById('web-hotline').value.trim() || defaultWebsite.hotline
-            };
-            localStorage.setItem('br_website', JSON.stringify(websiteConfig));
-            try { await sbRequest('site_settings', 'POST', [{ key: 'website', payload: websiteConfig }]); } catch (err) {}
-            syncWebsiteToUI();
-            showAdminToast('✓ Tampilan website diperbarui!');
+        /* 10. Status Arrow, WA Chip, Toggle Plus, Featured Card */
+        document.getElementById('btnStatusArrow').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin cek ketersediaan teknisi.');
+        });
+        document.getElementById('btnWaChip').addEventListener('click', copyWA);
+        document.getElementById('btnTogglePlus').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan tukang sekarang.');
+        });
+        document.getElementById('btnFeaturedWA').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan layanan perbaikan rumah.');
         });
 
-        window.resetWebsiteDefault = async function() {
-            if (!isAdminAuthenticated) { openAdminPanel('website'); return; }
-            websiteConfig = { ...defaultWebsite };
-            localStorage.setItem('br_website', JSON.stringify(websiteConfig));
-            try { await sbRequest('site_settings', 'POST', [{ key: 'website', payload: websiteConfig }]); } catch (err) {}
-            syncWebsiteToUI();
-            showAdminToast('✓ Website direset ke default.');
-        };
-
-        // RINCIAN ANGGARAN LOGIC (MULTI-PEKERJAAN)
-        const calcCategory = document.getElementById('calc-category');
-        const calcService = document.getElementById('calc-service');
-        const calcQty = document.getElementById('calc-qty');
-        const calcSurveyFee = document.getElementById('calc-survey-fee');
-        const calcMaterial = document.getElementById('calc-material');
-        let selectedJobs = [];
-
-        function getActiveJobsForCalculation() {
-            if (selectedJobs.length > 0) return selectedJobs;
-            const currentSrv = servicesData.find(s => s.id === calcService.value) || servicesData[0];
-            if (!currentSrv) return [];
-            const qty = Math.max(1, Math.min(20, parseInt(calcQty.value, 10) || 1));
-            return [{
-                id: currentSrv.id,
-                title: currentSrv.title,
-                price: Number(currentSrv.price),
-                unit: currentSrv.unit,
-                qty: qty,
-                withMaterial: calcMaterial.checked
-            }];
-        }
-
-        function renderSelectedJobsList() {
-            const container = document.getElementById('selected-jobs-list');
-            const badge = document.getElementById('selected-jobs-count-badge');
-            badge.textContent = `${selectedJobs.length} Pekerjaan`;
-            container.innerHTML = '';
-
-            if (selectedJobs.length === 0) {
-                container.innerHTML = `<p class="text-[11px] text-slate-500 italic px-1">Belum ada item ditambahkan ke daftar (otomatis menghitung pilihan aktif di atas, atau klik <strong>+ Tambah</strong> untuk menggabungkan beberapa pekerjaan).</p>`;
-                return;
-            }
-
-            selectedJobs.forEach((job, idx) => {
-                const sub = (job.price * job.qty) + (job.withMaterial ? 45000 * job.qty : 0);
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-2 bg-white/75 border border-white rounded-xl px-3 py-2 text-xs';
-                row.innerHTML = `
-                    <div class="min-w-0">
-                        <p class="font-bold text-slate-900 truncate">${job.title}</p>
-                        <p class="text-[10px] text-slate-500">${job.qty} ${job.unit} × ${formatRupiah(job.price)}${job.withMaterial ? ' + Material' : ''}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span class="font-extrabold text-indigo-700">${formatRupiah(sub)}</span>
-                        <button type="button" onclick="removeSelectedJob(${idx})" class="w-6 h-6 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center font-bold" title="Hapus pekerjaan">×</button>
-                    </div>
-                `;
-                container.appendChild(row);
-            });
-        }
-
-        window.addCurrentJobToList = function(customServiceId = null) {
-            const targetId = customServiceId || calcService.value;
-            const srv = servicesData.find(s => s.id === targetId) || servicesData[0];
-            if (!srv) return;
-            const qty = Math.max(1, Math.min(20, parseInt(calcQty.value, 10) || 1));
-            const withMaterial = calcMaterial.checked;
-
-            const existingIdx = selectedJobs.findIndex(j => j.id === srv.id && j.withMaterial === withMaterial);
-            if (existingIdx > -1) {
-                selectedJobs[existingIdx].qty = Math.min(20, selectedJobs[existingIdx].qty + qty);
-            } else {
-                selectedJobs.push({
-                    id: srv.id,
-                    title: srv.title,
-                    price: Number(srv.price),
-                    unit: srv.unit,
-                    qty,
-                    withMaterial
-                });
-            }
-            renderSelectedJobsList();
-            updateCalculation();
-        };
-
-        window.removeSelectedJob = function(idx) {
-            selectedJobs.splice(idx, 1);
-            renderSelectedJobsList();
-            updateCalculation();
-        };
-
-        function populateServiceDropdown(category, selectedServiceId = null) {
-            const matching = servicesData.filter(s => s.category === category);
-            calcService.innerHTML = '';
-            const list = matching.length > 0 ? matching : servicesData;
-            list.forEach(s => {
-                const opt = document.createElement('option');
-                opt.value = s.id;
-                opt.textContent = `${s.title} (${formatRupiah(s.price)})`;
-                if (selectedServiceId && s.id === selectedServiceId) opt.selected = true;
-                calcService.appendChild(opt);
-            });
-            updateCalculation();
-        }
-
-        function updateCalculation() {
-            const activeJobs = getActiveJobsForCalculation();
-            if (activeJobs.length === 0) return;
-
-            const rawSurvey = calcSurveyFee.value.trim();
-            const surveyFee = rawSurvey === '' ? 0 : Math.max(0, Number(rawSurvey) || 0);
-            const isUrgent = document.querySelector('input[name="urgency"]:checked').value === 'darurat';
-
-            let baseTotal = 0;
-            let materialFee = 0;
-            const summaryServiceEl = document.getElementById('summary-service');
-            summaryServiceEl.innerHTML = '';
-
-            activeJobs.forEach(job => {
-                baseTotal += job.price * job.qty;
-                if (job.withMaterial) materialFee += 45000 * job.qty;
-                const line = document.createElement('div');
-                line.className = 'flex justify-between gap-2 text-[11px] bg-white/60 px-2 py-1 rounded-lg';
-                line.innerHTML = `<span class="truncate">• ${job.title} (${job.qty}x)</span><span class="shrink-0 text-slate-600">${formatRupiah(job.price * job.qty)}</span>`;
-                summaryServiceEl.appendChild(line);
-            });
-
-            const urgencyFee = isUrgent ? 50000 : 0;
-            document.getElementById('summary-base-price').textContent = formatRupiah(baseTotal);
-
-            const summarySurveyEl = document.getElementById('summary-survey-fee');
-            if (rawSurvey === '') {
-                summarySurveyEl.textContent = 'Wajib diisi';
-                summarySurveyEl.className = 'font-bold text-rose-600';
-            } else {
-                summarySurveyEl.textContent = formatRupiah(surveyFee);
-                summarySurveyEl.className = 'font-bold text-indigo-700';
-            }
-
-            document.getElementById('summary-urgency').textContent = isUrgent ? '+ Rp 50.000' : 'Rp 0';
-            document.getElementById('summary-material').textContent = formatRupiah(materialFee);
-            document.getElementById('summary-total').textContent = formatRupiah(baseTotal + surveyFee + urgencyFee + materialFee);
-        }
-
-        window.selectServiceForCalc = function(category, serviceId) {
-            calcCategory.value = category;
-            populateServiceDropdown(category, serviceId);
-            addCurrentJobToList(serviceId);
-            document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
-        };
-
-        document.getElementById('add-job-item-btn').addEventListener('click', () => addCurrentJobToList());
-        calcCategory.addEventListener('change', (e) => populateServiceDropdown(e.target.value));
-        calcService.addEventListener('change', updateCalculation);
-        calcQty.addEventListener('input', updateCalculation);
-        calcSurveyFee.addEventListener('input', updateCalculation);
-        calcMaterial.addEventListener('change', updateCalculation);
-        document.querySelectorAll('input[name="urgency"]').forEach(r => r.addEventListener('change', updateCalculation));
-        document.getElementById('qty-minus').addEventListener('click', () => { if (calcQty.value > 1) { calcQty.value--; updateCalculation(); } });
-        document.getElementById('qty-plus').addEventListener('click', () => { if (calcQty.value < 20) { calcQty.value++; updateCalculation(); } });
-
-        const dateInput = document.getElementById('cust-date');
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.min = today;
-        dateInput.value = today;
-
-        // GPS GEOLOCATION & GOOGLE MAPS LINK BUILDER
-        function buildGoogleMapsUrl(rawUrl, address) {
-            const trimmed = (rawUrl || '').trim();
-            if (trimmed && /^https?:\/\//i.test(trimmed)) return trimmed;
-            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address || 'Yogyakarta')}`;
-        }
-
-        function formatPhoneForWa(phone) {
-            let digits = String(phone || '').replace(/\D/g, '');
-            if (digits.startsWith('0')) digits = '62' + digits.slice(1);
-            return digits || '6281288997766';
-        }
-
-        function buildWhatsAppShareUrl(order) {
-            const adminWa = formatPhoneForWa(websiteConfig.hotline);
-            const mapsLink = buildGoogleMapsUrl(order.maps_url, order.address);
-            const message = [
-                `Halo *${websiteConfig.brand}*, saya ingin konfirmasi pesanan tukang:`,
-                `• *Kode Booking:* ${order.code}`,
-                `• *Nama:* ${order.customer}`,
-                `• *Layanan:* ${order.service}`,
-                `• *Jadwal:* ${order.schedule}`,
-                `• *Biaya Survei:* ${formatRupiah(order.survey_fee || 0)}`,
-                `• *Total Estimasi:* ${formatRupiah(order.total)}`,
-                `• *Alamat:* ${order.address}`,
-                `• *Titik Google Maps:* ${mapsLink}`
-            ].join('\n');
-            return `https://wa.me/${adminWa}?text=${encodeURIComponent(message)}`;
-        }
-
-        window.openSurveyNegotiationWa = function() {
-            const adminWa = formatPhoneForWa(websiteConfig.hotline);
-            const activeJobs = getActiveJobsForCalculation();
-            const selectedService = activeJobs.length
-                ? activeJobs.map(j => `${j.title} (${j.qty}x)`).join(', ')
-                : 'Perawatan Rumah';
-            const custName = document.getElementById('cust-name')?.value.trim() || userProfile.name || 'Pelanggan';
-            const custAddress = document.getElementById('cust-address')?.value.trim() || userProfile.address || '-';
-            const rawMaps = document.getElementById('cust-maps-url')?.value.trim() || '';
-            const mapsLink = buildGoogleMapsUrl(rawMaps, custAddress);
-
-            const text = [
-                `Halo *${websiteConfig.brand}*, saya *${custName}* ingin menanyakan & menegosiasikan *Biaya Survei* lapangan:`,
-                `• *Pekerjaan:* ${selectedService}`,
-                `• *Alamat Lokasi:* ${custAddress}`,
-                `• *Titik Google Maps:* ${mapsLink}`,
-                `Mohon informasinya, terima kasih.`
-            ].join('\n');
-
-            window.open(`https://wa.me/${adminWa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-        };
-
-        document.getElementById('detect-gps-btn').addEventListener('click', () => {
-            const statusEl = document.getElementById('gps-status-text');
-            const urlInput = document.getElementById('cust-maps-url');
-            if (!navigator.geolocation) {
-                statusEl.textContent = 'Browser tidak mendukung GPS otomatis. Silakan tempel link Google Maps manual.';
-                return;
-            }
-            statusEl.textContent = 'Mendeteksi koordinat GPS Anda...';
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    const lat = pos.coords.latitude.toFixed(6);
-                    const lng = pos.coords.longitude.toFixed(6);
-                    urlInput.value = `https://www.google.com/maps?q=${lat},${lng}`;
-                    statusEl.textContent = `✓ Koordinat GPS berhasil dikunci (${lat}, ${lng})`;
-                    statusEl.className = 'text-[10px] font-bold text-emerald-700';
-                },
-                () => {
-                    statusEl.textContent = 'Izin lokasi ditolak. Link Google Maps akan dibuat otomatis dari teks alamat Anda.';
-                    statusEl.className = 'text-[10px] font-semibold text-amber-700';
-                },
-                { enableHighAccuracy: true, timeout: 8000 }
-            );
+        /* 11. Tombol Header WA di bawah */
+        document.getElementById('btnHeaderWA').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin bertanya tentang layanan.');
         });
 
-        // BOOKING SUBMIT
-        const bookingModal = document.getElementById('booking-modal');
-        document.getElementById('booking-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const rawSurveyVal = calcSurveyFee.value.trim();
-            if (rawSurveyVal === '' || isNaN(Number(rawSurveyVal)) || Number(rawSurveyVal) < 0) {
-                calcSurveyFee.focus();
-                calcSurveyFee.reportValidity();
-                return;
-            }
-
-            const surveyFeeNum = Math.max(0, Number(rawSurveyVal));
-            const randomCode = 'BR-' + Math.floor(10000 + Math.random() * 90000);
-            const custName = document.getElementById('cust-name').value.trim();
-            const custPhone = document.getElementById('cust-phone').value.trim();
-            const custAddress = document.getElementById('cust-address').value.trim();
-            const rawMapsUrl = document.getElementById('cust-maps-url').value.trim();
-            const resolvedMapsUrl = buildGoogleMapsUrl(rawMapsUrl, custAddress);
-            const activeJobs = getActiveJobsForCalculation();
-            const serviceText = activeJobs
-                .map(j => `${j.title} (${j.qty}x${j.withMaterial ? ' +Mat' : ''})`)
-                .join(', ');
-            const scheduleText = `${dateInput.value} • ${document.getElementById('cust-time').value}`;
-            const totalText = document.getElementById('summary-total').textContent;
-            const numericTotal = Number(totalText.replace(/[^0-9]/g, '')) || 0;
-
-            const orderObj = {
-                code: randomCode,
-                customer: custName,
-                phone: custPhone,
-                service: serviceText,
-                schedule: scheduleText,
-                address: custAddress,
-                maps_url: resolvedMapsUrl,
-                survey_fee: surveyFeeNum,
-                total: numericTotal,
-                status: 'Menunggu',
-                technician: 'Belum Ditugaskan'
-            };
-            ordersData.unshift(orderObj);
-            localStorage.setItem('br_orders', JSON.stringify(ordersData));
-            try { await sbRequest('orders', 'POST', [orderObj]); } catch (err) {}
-            updateDashboardMetrics();
-
-            document.getElementById('modal-booking-code').textContent = randomCode;
-            document.getElementById('modal-name').textContent = custName;
-            document.getElementById('modal-service').textContent = serviceText;
-            document.getElementById('modal-schedule').textContent = scheduleText;
-            document.getElementById('modal-survey-fee').textContent = formatRupiah(surveyFeeNum);
-            document.getElementById('modal-maps-link').href = resolvedMapsUrl;
-            document.getElementById('modal-wa-share-btn').href = buildWhatsAppShareUrl(orderObj);
-            document.getElementById('modal-total').textContent = totalText;
-            document.getElementById('copy-feedback').classList.add('hidden');
-            bookingModal.classList.remove('hidden');
-            bookingModal.classList.add('flex');
+        /* 12. Semua Tombol Pesan Layanan */
+        document.querySelectorAll('.btn-order-sm').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const layanan = btn.dataset.service || 'tukang panggilan';
+            bukaWA(`Halo Tukang Panggilan Jogja, saya butuh jasa ${layanan}.`);
+          });
         });
 
-        function closeBookingModal() {
-            bookingModal.classList.add('hidden');
-            bookingModal.classList.remove('flex');
-        }
-        document.getElementById('close-modal-btn').addEventListener('click', closeBookingModal);
-        document.getElementById('modal-done-btn').addEventListener('click', closeBookingModal);
-
-        document.getElementById('copy-code-btn').addEventListener('click', () => {
-            const tempInput = document.createElement('input');
-            tempInput.value = document.getElementById('modal-booking-code').textContent;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try { document.execCommand('copy'); document.getElementById('copy-feedback').classList.remove('hidden'); } catch (err) {}
-            document.body.removeChild(tempInput);
+        /* 13. Empty State klik -> WA */
+        document.getElementById('emptyState').addEventListener('click', () => {
+          const q = searchInput.value.trim();
+          bukaWA(q
+            ? `Halo Tukang Panggilan Jogja, apakah melayani jasa: ${q}?`
+            : 'Halo Tukang Panggilan Jogja, saya ingin bertanya layanan yang tersedia.');
         });
 
-        // ADMIN LOGIN & DASHBOARD
-        const adminLoginModal = document.getElementById('admin-login-modal');
-        const adminDashboardModal = document.getElementById('admin-dashboard-modal');
-        let pendingAdminTab = 'orders';
-
-        window.openAdminPanel = function(targetTab = 'orders') {
-            pendingAdminTab = targetTab;
-            if (isAdminAuthenticated) {
-                openAdminDashboard(targetTab);
-            } else {
-                document.getElementById('admin-login-error').classList.add('hidden');
-                document.getElementById('admin-pin-input').value = '';
-                adminLoginModal.classList.remove('hidden');
-                adminLoginModal.classList.add('flex');
-            }
-        };
-        window.closeAdminLoginModal = function() {
-            adminLoginModal.classList.add('hidden');
-            adminLoginModal.classList.remove('flex');
-        };
-
-        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (document.getElementById('admin-pin-input').value.trim() === '1234') {
-                isAdminAuthenticated = true;
-                sessionStorage.setItem('br_admin_auth', 'true');
-                closeAdminLoginModal();
-                openAdminDashboard(pendingAdminTab);
-            } else {
-                document.getElementById('admin-login-error').classList.remove('hidden');
-            }
+        /* 14. Floating WA Button */
+        document.getElementById('btnFloatingWA').addEventListener('click', () => {
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan tukang.');
         });
-
-        window.openAdminDashboard = function(tab = 'orders') {
-            if (!isAdminAuthenticated) { openAdminPanel(tab); return; }
-            adminDashboardModal.classList.remove('hidden');
-            document.getElementById('sb-url').value = supabaseConfig.url || '';
-            document.getElementById('sb-anon-key').value = supabaseConfig.anonKey || '';
-            switchDashboardTab(tab);
-            renderAdminOrders();
-            renderAdminTechnicians();
-            renderAdminServicesList();
-        };
-
-        window.closeAdminDashboard = function() {
-            adminDashboardModal.classList.add('hidden');
-        };
-        window.logoutAdmin = function() {
-            isAdminAuthenticated = false;
-            sessionStorage.removeItem('br_admin_auth');
-            closeAdminDashboard();
-        };
-
-        document.getElementById('supabase-config-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdminAuthenticated) return;
-            supabaseConfig = {
-                url: document.getElementById('sb-url').value.trim(),
-                anonKey: document.getElementById('sb-anon-key').value.trim()
-            };
-            localStorage.setItem('br_supabase_cfg', JSON.stringify(supabaseConfig));
-            updateSupabasePill();
-            showAdminToast('✓ Konfigurasi Supabase disimpan!');
-            await syncFromSupabase();
-        });
-
-        window.switchDashboardTab = function(tab) {
-            document.querySelectorAll('.dash-panel').forEach(p => p.classList.add('hidden'));
-            document.querySelectorAll('.dash-tab-btn').forEach(b => {
-                b.classList.remove('btn-indigo-grad', 'text-white');
-                b.classList.add('btn-glass-pill', 'text-slate-700');
-            });
-            document.getElementById(`dash-panel-${tab}`).classList.remove('hidden');
-            const active = document.getElementById(`dash-tab-${tab}`);
-            active.classList.remove('btn-glass-pill', 'text-slate-700');
-            active.classList.add('btn-indigo-grad', 'text-white');
-        };
-
-        window.renderAdminOrders = function() {
-            const listEl = document.getElementById('admin-orders-list');
-            const filterVal = document.getElementById('order-status-filter').value;
-            listEl.innerHTML = '';
-
-            document.getElementById('kpi-total-orders').textContent = ordersData.length;
-            document.getElementById('kpi-active-orders').textContent = ordersData.filter(o => o.status !== 'Selesai').length;
-            const totalRev = ordersData.reduce((s, o) => s + (Number(o.total) || 0), 0);
-            document.getElementById('kpi-revenue').textContent = formatRupiah(totalRev);
-            document.getElementById('kpi-tech-count').textContent = techniciansData.length;
-
-            const filtered = filterVal === 'all' ? ordersData : ordersData.filter(o => o.status === filterVal);
-            filtered.forEach(order => {
-                const realIdx = ordersData.findIndex(o => o.code === order.code);
-                const techOptions = ['Belum Ditugaskan', ...techniciansData.map(t => t.name)].map(tName =>
-                    `<option value="${tName}" ${order.technician === tName ? 'selected' : ''}>${tName}</option>`
-                ).join('');
-
-                const card = document.createElement('div');
-                card.className = 'glass-subcard rounded-2xl p-4 space-y-2 text-xs';
-                card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/70">
-                        <div>
-                            <span class="font-mono font-extrabold text-indigo-700 bg-white px-2 py-0.5 rounded mr-1.5">${order.code}</span>
-                            <span class="font-bold text-slate-900">${order.customer}</span>
-                            <span class="text-slate-500">(${order.phone})</span>
-                        </div>
-                        <button type="button" onclick="deleteOrder(${realIdx})" class="text-rose-600 font-bold">Hapus</button>
-                    </div>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <p class="font-bold text-slate-800">${order.service}</p>
-                            <p class="text-slate-500">${order.schedule} • ${order.address}</p>
-                            <p class="text-[11px] text-slate-600 mt-0.5">Biaya Survei: <strong>${formatRupiah(order.survey_fee || 0)}</strong></p>
-                            <div class="flex items-center gap-3 mt-1">
-                                <a href="${buildGoogleMapsUrl(order.maps_url, order.address)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-600 underline">📍 Buka Google Maps</a>
-                                <a href="https://wa.me/${formatPhoneForWa(order.phone)}?text=${encodeURIComponent(`Halo ${order.customer}, tim ${websiteConfig.brand} menuju lokasi Anda: ${buildGoogleMapsUrl(order.maps_url, order.address)}`)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-700 underline">💬 Chat WA Pemesan</a>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-extrabold text-indigo-700">${formatRupiah(order.total)}</span>
-                            <select onchange="updateOrderTech(${realIdx}, this.value)" class="glass-input rounded-lg px-2.5 py-1 text-[11px] font-bold">${techOptions}</select>
-                            <select onchange="updateOrderStatus(${realIdx}, this.value)" class="glass-input rounded-lg px-2.5 py-1 text-[11px] font-bold text-indigo-800">
-                                <option value="Menunggu" ${order.status === 'Menunggu' ? 'selected' : ''}>Menunggu</option>
-                                <option value="Diproses" ${order.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
-                                <option value="Selesai" ${order.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
-                            </select>
-                        </div>
-                    </div>
-                `;
-                listEl.appendChild(card);
-            });
-        };
-
-        window.updateOrderStatus = async function(idx, st) {
-            if (!isAdminAuthenticated) return;
-            ordersData[idx].status = st;
-            localStorage.setItem('br_orders', JSON.stringify(ordersData));
-            try { await sbRequest('orders', 'POST', [ordersData[idx]]); } catch (err) {}
-            renderAdminOrders();
-            showAdminToast('✓ Status pesanan diperbarui!');
-        };
-        window.updateOrderTech = async function(idx, tech) {
-            if (!isAdminAuthenticated) return;
-            ordersData[idx].technician = tech;
-            if (tech !== 'Belum Ditugaskan' && ordersData[idx].status === 'Menunggu') ordersData[idx].status = 'Diproses';
-            localStorage.setItem('br_orders', JSON.stringify(ordersData));
-            try { await sbRequest('orders', 'POST', [ordersData[idx]]); } catch (err) {}
-            renderAdminOrders();
-            showAdminToast('✓ Teknisi ditugaskan!');
-        };
-        window.deleteOrder = async function(idx) {
-            if (!isAdminAuthenticated) return;
-            const removed = ordersData[idx];
-            ordersData.splice(idx, 1);
-            localStorage.setItem('br_orders', JSON.stringify(ordersData));
-            try { await sbRequest('orders', 'DELETE', null, `?code=eq.${encodeURIComponent(removed.code)}`); } catch (err) {}
-            renderAdminOrders();
-            showAdminToast('✓ Pesanan dihapus.');
-        };
-        window.resetOrdersDemo = function() {
-            ordersData = JSON.parse(JSON.stringify(defaultOrders));
-            localStorage.setItem('br_orders', JSON.stringify(ordersData));
-            renderAdminOrders();
-        };
-
-        function renderAdminTechnicians() {
-            const techList = document.getElementById('admin-techs-list');
-            techList.innerHTML = '';
-            techniciansData.forEach((tech, idx) => {
-                const isReady = tech.status === 'Siaga';
-                const card = document.createElement('div');
-                card.className = 'glass-subcard rounded-2xl p-3.5 flex items-center justify-between text-xs';
-                card.innerHTML = `
-                    <div>
-                        <p class="font-bold text-slate-900">${tech.name}</p>
-                        <p class="text-slate-500">${tech.role} • ★ ${tech.rating}</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="toggleTechStatus(${idx})" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isReady ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${tech.status}</button>
-                        <button type="button" onclick="deleteTechnician(${idx})" class="text-rose-600 font-bold">Hapus</button>
-                    </div>
-                `;
-                techList.appendChild(card);
-            });
-        }
-
-        document.getElementById('add-tech-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            techniciansData.push({
-                id: 'tech-' + Date.now(),
-                name: document.getElementById('new-tech-name').value.trim(),
-                role: document.getElementById('new-tech-role').value.trim(),
-                status: document.getElementById('new-tech-status').value,
-                rating: '5.00'
-            });
-            localStorage.setItem('br_techs', JSON.stringify(techniciansData));
-            e.target.reset();
-            renderAdminTechnicians();
-            renderAdminOrders();
-        });
-
-        window.toggleTechStatus = function(idx) {
-            techniciansData[idx].status = techniciansData[idx].status === 'Siaga' ? 'Bertugas' : 'Siaga';
-            localStorage.setItem('br_techs', JSON.stringify(techniciansData));
-            renderAdminTechnicians();
-        };
-        window.deleteTechnician = function(idx) {
-            techniciansData.splice(idx, 1);
-            localStorage.setItem('br_techs', JSON.stringify(techniciansData));
-            renderAdminTechnicians();
-            renderAdminOrders();
-        };
-
-        // INIT
-        updateSupabasePill();
-        syncProfileToUI();
-        syncWebsiteToUI();
-        renderServicesTable();
-        populateServiceDropdown('listrik');
-        renderSelectedJobsList();
-        updateDashboardMetrics();
-        if (isSupabaseConfigured()) {
-            syncFromSupabase();
-        }
-    </script>
+      });
+    })();
+  </script>
 </body>
 </html>
