@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Tukang Panggilan Jogja — Liquid Glass UI</title>
+  <title>Jasa Tukang Panggilan Perbaikan & Renovasi Rumah Jogja</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -674,18 +674,19 @@
     }
 
     .featured-title {
-      font-size: 1.2rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #1a162c;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.32;
     }
 
     .featured-sub {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: #3d355b;
       margin-bottom: 10px;
+      line-height: 1.4;
     }
 
     .btn-white-glass {
@@ -836,6 +837,7 @@
       font-weight: 600;
       color: #423b5e;
       display: none;
+      cursor: pointer;
     }
 
     /* Floating WA Button */
@@ -928,11 +930,11 @@
       <!-- KOLOM KIRI -->
       <div class="col-left">
         <button type="button" class="btn-liquid btn-primary" id="btnPrimary">
-           · Pesan Tukang
+          Pesan Tukang
         </button>
 
         <button type="button" class="btn-liquid btn-secondary" id="btnSecondary">
-           · Konsultasi Gratis
+          Konsultasi Gratis
         </button>
 
         <div class="circle-row">
@@ -966,7 +968,7 @@
 
           <div class="widget-search-row">
             <input type="text" id="waQuickInput" class="widget-search-input"
-                   placeholder="Ketik keluhan (bocor, listrik...)" />
+                   placeholder="Ketik keluhan (bocor, listrik, kompor, partisi...)" />
             <button type="button" id="btnQuickWA" class="btn-purple-plus" title="Kirim ke WhatsApp">+</button>
           </div>
         </div>
@@ -993,8 +995,8 @@
           <div class="featured-top">
             <span class="mini-pill-indicator"></span>
           </div>
-          <h2 class="featured-title">Modern Glass Tukang Jogja</h2>
-          <p class="featured-sub">Perbaikan Rumah, Listrik, Ledeng, Atap & Renovasi</p>
+          <h2 class="featured-title">Jasa Tukang Panggilan Perbaikan & Renovasi Rumah Jogja</h2>
+          <p class="featured-sub">Listrik, Ledeng, Kompor Gas, Partisi Sekat Ruangan, Atap & Renovasi</p>
           <button type="button" class="btn-white-glass" id="btnFeaturedWA">
             <span>↑</span> Hubungi 0857-2649-2344
           </button>
@@ -1006,7 +1008,7 @@
   <!-- Panel Layanan Lengkap -->
   <section class="services-panel">
     <div class="section-head">
-      <h3 class="section-title" id="serviceSectionTitle">Pilihan Layanan Tukang Panggilan Jogja (4)</h3>
+      <h3 class="section-title" id="serviceSectionTitle">Pilihan Layanan Tukang Panggilan Jogja (6)</h3>
       <button type="button" id="btnHeaderWA" style="font-size:0.84rem;font-weight:600;color:#4628b8;background:rgba(255,255,255,0.6);padding:6px 14px;border-radius:99px;border:1px solid #fff;cursor:pointer;">
         WA: 0857-2649-2344
       </button>
@@ -1031,6 +1033,28 @@
         <div class="service-name">Ledeng, Pipa & Saluran Mampet</div>
         <p class="service-desc">Perbaikan kran bocor, pompa air, saluran wastafel/WC mampet, dan talang air.</p>
         <button type="button" class="btn-order-sm" data-service="Ledeng, Pipa & Saluran Mampet">Pesan via WhatsApp</button>
+      </div>
+
+      <!-- SERVICE KOMPOR GAS -->
+      <div class="service-item" data-cat="favorit">
+        <div class="service-top">
+          <div class="service-icon">🔥</div>
+          <span class="service-price">Mulai Rp 45rb</span>
+        </div>
+        <div class="service-name">Service Kompor Gas</div>
+        <p class="service-desc">Perbaikan api kompor tidak biru, regulator bocor, pembersihan tungku, ganti spuyer/knop, dan kompor tanam.</p>
+        <button type="button" class="btn-order-sm" data-service="Service Kompor Gas">Pesan via WhatsApp</button>
+      </div>
+
+      <!-- PARTISI SEKAT RUANGAN -->
+      <div class="service-item" data-cat="all">
+        <div class="service-top">
+          <div class="service-icon">🧱</div>
+          <span class="service-price">Borongan / Harian</span>
+        </div>
+        <div class="service-name">Pembuatan & Perbaikan Partisi Sekat Ruangan</div>
+        <p class="service-desc">Bikin sekat ruangan gypsum, GRC, kayu, aluminium, kaca, perbaikan retak, dan pengecatan ulang.</p>
+        <button type="button" class="btn-order-sm" data-service="Pembuatan & Perbaikan Partisi Sekat Ruangan">Pesan via WhatsApp</button>
       </div>
 
       <div class="service-item" data-cat="all">
@@ -1271,7 +1295,7 @@
           bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan tukang sekarang.');
         });
         document.getElementById('btnFeaturedWA').addEventListener('click', () => {
-          bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan layanan perbaikan rumah.');
+          bukaWA('Halo Tukang Panggilan Jogja, saya ingin memesan layanan perbaikan & renovasi rumah.');
         });
 
         /* 11. Tombol Header WA di bawah */
